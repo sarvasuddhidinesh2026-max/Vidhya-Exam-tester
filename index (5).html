@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101828">
+  <meta name="description" content="Vidhya AI Online Exam Platform">
+  <title>Vidhya AI | Online Exams</title>
+  <style>
+    :root{--bg:#0b1220;--panel:#111c2f;--panel2:#17243a;--line:#263650;--text:#edf3ff;--muted:#9aabc4;--blue:#5b8cff;--cyan:#54d2c4;--red:#ff7373;--green:#4ed5a1;--gold:#ffc86b;--radius:18px}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#18345a 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+    button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{width:min(1040px,100% - 28px);margin:auto;padding:24px 0 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:11px}.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:#071325;font-weight:900;font-size:21px}.brand h1{font-size:18px;line-height:1.15;margin:0}.brand small{color:var(--muted);font-size:12px}.status{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px}.dot{width:8px;height:8px;border-radius:50%;background:var(--gold)}.dot.ok{background:var(--green)}
+    .hero{padding:34px 28px;background:linear-gradient(120deg,rgba(50,92,160,.45),rgba(38,132,139,.18)),var(--panel);border:1px solid var(--line);border-radius:24px;margin-bottom:18px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}.hero h2{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}.hero p{color:var(--muted);max-width:650px;margin:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent),var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;min-width:0}.card h3{margin:0 0 8px;font-size:19px}.card p{margin:0 0 15px;color:var(--muted)}.icon{font-size:27px;margin-bottom:10px}.btn{border:0;border-radius:12px;background:linear-gradient(120deg,var(--blue),#4774db);color:white;padding:12px 17px;font-weight:750;box-shadow:0 8px 22px rgba(44,94,190,.15)}.btn:hover{filter:brightness(1.08)}.btn.secondary{background:#243651;color:var(--text);box-shadow:none;border:1px solid #314866}.btn.success{background:linear-gradient(120deg,#1b9c83,#32b98e)}.btn.danger{background:#702f3d}.btn.small{padding:8px 11px;font-size:13px}.btn.full{width:100%}.btn:disabled{opacity:.5;cursor:not-allowed}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{display:flex;align-items:center;justify-content:space-between;gap:12px}.field{display:grid;gap:6px;margin:12px 0}.field label{color:#c9d7eb;font-size:13px;font-weight:650}.field input,.field textarea,.field select{width:100%;border:1px solid #344963;background:#0c1728;color:var(--text);border-radius:11px;padding:12px 13px;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #5b8cff22}.field textarea{min-height:82px;resize:vertical}.field small,.muted{color:var(--muted);font-size:12px}.hidden{display:none!important}.notice{padding:12px 14px;border-radius:12px;background:#1c2d46;border:1px solid #314967;color:#cfe0ff;font-size:13px;margin:12px 0}.notice.warn{background:#3a2a1b;border-color:#79552c;color:#ffe0a8}.notice.error{background:#3e202b;border-color:#733b4a;color:#ffd4dc}.notice.good{background:#15362f;border-color:#286c5b;color:#b9ffea}.section{margin-top:18px}.section h3{margin:0 0 12px}.divider{height:1px;background:var(--line);margin:18px 0}.list{display:grid;gap:10px}.item{border:1px solid var(--line);background:#0d192b;border-radius:13px;padding:13px}.pill{border:1px solid #3c526e;border-radius:999px;padding:3px 9px;font-size:11px;color:#c3d5ef}.qcard{border:1px solid var(--line);background:#101d30;border-radius:15px;padding:16px;margin:13px 0}.qcard h4{margin:0 0 12px;font-size:16px}.option{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid #30425c;border-radius:11px;margin:8px 0;background:#0d192b}.option input{margin-top:4px;accent-color:var(--blue)}.option span{overflow-wrap:anywhere}.timer{font-variant-numeric:tabular-nums;font-size:22px;font-weight:850;color:var(--gold);padding:6px 11px;border:1px solid #775c2d;border-radius:11px;background:#32291a}.result{text-align:center;padding:28px}.score{font-size:54px;font-weight:900;letter-spacing:-2px;color:var(--green)}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:530px;font-size:13px}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line)}th{color:#b8c9e0;background:#15243a}.footer{text-align:center;color:#70839f;font-size:12px;margin-top:24px}.loader{display:inline-block;width:15px;height:15px;border:2px solid #ffffff50;border-top-color:white;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-3px;margin-right:7px}@keyframes spin{to{transform:rotate(360deg)}}
+    @media(max-width:700px){.wrap{width:calc(100% - 20px);padding-top:16px}.grid{grid-template-columns:1fr}.hero{padding:25px 19px}.card{padding:18px}.top{margin-bottom:18px}.score{font-size:46px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="logo">V</div><div><h1>VIDHYA AI</h1><small>Online Examination Platform</small></div></div>
+    <div class="status"><span id="statusDot" class="dot"></span><span id="statusText">Connecting to Firebase…</span></div>
+  </header>
+  <main>
+    <section id="homeView">
+      <div class="hero"><div class="eyebrow">Learn · Test · Grow</div><h2>One platform.<br>Better learning.</h2><p>Conduct online MCQ examinations, share a unique exam code, and review results from one simple dashboard.</p></div>
+      <div class="grid">
+        <article class="card"><div class="icon">🎓</div><h3>Student Exam</h3><p>Enter the exam code shared by your teacher. No visible account or phone verification is required.</p><div class="field"><label for="joinCode">Exam Code</label><input id="joinCode" maxlength="20" placeholder="Example: VID12AB34CD" autocomplete="off" autocapitalize="characters"></div><button id="joinBtn" class="btn full">Enter Exam</button><div id="joinMsg" aria-live="polite"></div></article>
+        <article class="card"><div class="icon">🧑‍🏫</div><h3>Creator Portal</h3><p>Create MCQ exams, publish exam codes, and view student scores and reports.</p><button id="creatorBtn" class="btn secondary full">Creator Login / Register</button><div class="notice">Creator sign-in uses your mobile number and password. This initial version does not send OTP SMS.</div></article>
+      </div>
+    </section>
+
+    <section id="authView" class="hidden">
+      <div class="card" style="max-width:520px;margin:auto">
+        <div class="between"><h3 id="authTitle">Creator Login</h3><button class="btn secondary small" data-home>Home</button></div>
+        <div class="notice warn">Mobile + password sign-in is enabled without SMS OTP to avoid SMS cost. This does not verify that you own the mobile number. Only use a number you control.</div>
+        <div class="field"><label for="creatorPhone">Indian mobile number</label><input id="creatorPhone" inputmode="tel" maxlength="16" placeholder="10-digit mobile number" autocomplete="tel"></div>
+        <div class="field"><label for="creatorPassword">Password</label><input id="creatorPassword" type="password" minlength="6" placeholder="At least 6 characters" autocomplete="current-password"></div>
+        <button id="authSubmit" class="btn full">Login</button>
+        <div class="notice" style="margin-top:18px;text-align:center">
+          <strong id="authSwitchText">New creator? Create your account first.</strong>
+          <button id="authSwitch" class="btn secondary full" style="margin-top:12px;min-height:52px;font-size:17px;font-weight:700">CREATE NEW CREATOR ACCOUNT</button>
+        </div>
+        <div id="authMsg" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="creatorView" class="hidden">
+      <div class="between"><div><div class="eyebrow">Creator workspace</div><h2 style="margin:3px 0 0">Your exams</h2></div><button id="creatorLogout" class="btn secondary small">Sign out</button></div>
+      <div class="grid section">
+        <div class="card"><h3>Create a new exam</h3><div class="field"><label for="examTitle">Exam title</label><input id="examTitle" maxlength="90" placeholder="e.g. Intermediate Physics - Unit Test"></div><div class="field"><label for="examDuration">Duration (minutes)</label><input id="examDuration" type="number" min="1" max="300" value="60"></div><button id="createExamBtn" class="btn full">Create Exam</button><div id="createMsg" aria-live="polite"></div></div>
+        <div class="card"><h3>How it works</h3><p>1. Create an exam.<br>2. Add MCQ questions and mark the correct option.<br>3. Publish the exam.<br>4. Share the unique code with students.<br>5. Open Reports to view submitted scores.</p><div class="notice">Answer keys are stored in separate Firestore documents. Spark mode calculates scores in the creator dashboard; it is not server-side scoring.</div></div>
+      </div>
+      <div class="section"><div class="between"><h3>Recent exams</h3><button id="refreshExams" class="btn secondary small">Refresh</button></div><div id="examList" class="list"><div class="item muted">Loading exams…</div></div></div>
+    </section>
+
+    <section id="builderView" class="hidden">
+      <div class="between"><div><div class="eyebrow">Exam builder</div><h2 id="builderTitle" style="margin:3px 0 0">New exam</h2></div><button id="backDashboard" class="btn secondary small">All exams</button></div>
+      <div class="card section"><div class="between"><div><div class="muted">Unique Exam Code</div><div id="builderCode" style="font-size:25px;letter-spacing:1px;font-weight:900">—</div></div><button id="copyCode" class="btn secondary small">Copy code</button></div><div class="notice">Keep the exam in Draft until all questions are added. Publishing makes it available to students.</div><div class="field"><label for="questionText">Question</label><textarea id="questionText" maxlength="1000" placeholder="Type the question…"></textarea></div>
+        <div class="grid">
+          <div class="field"><label for="opt0">Option A</label><input id="opt0" maxlength="300" placeholder="Option A"></div>
+          <div class="field"><label for="opt1">Option B</label><input id="opt1" maxlength="300" placeholder="Option B"></div>
+          <div class="field"><label for="opt2">Option C</label><input id="opt2" maxlength="300" placeholder="Option C"></div>
+          <div class="field"><label for="opt3">Option D</label><input id="opt3" maxlength="300" placeholder="Option D"></div>
+        </div>
+        <div class="grid"><div class="field"><label for="correctOption">Correct answer</label><select id="correctOption"><option value="0">Option A</option><option value="1">Option B</option><option value="2">Option C</option><option value="3">Option D</option></select></div><div class="field"><label for="questionMarks">Marks for correct answer</label><input id="questionMarks" type="number" min="0.25" max="100" step="0.25" value="4"></div><div class="field"><label for="questionNegative">Negative marks for wrong answer</label><input id="questionNegative" type="number" min="0" max="100" step="0.25" value="1"></div></div>
+        <div class="row"><button id="addQuestionBtn" class="btn">Add Question</button><span id="questionCount" class="pill">0 questions</span></div><div id="questionMsg" aria-live="polite"></div><div class="divider"></div><div class="between"><div><b>Publish this exam</b><div class="muted">At least one question is required.</div></div><button id="publishBtn" class="btn success">Publish Exam</button></div><div id="publishMsg" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="reportsView" class="hidden">
+      <div class="between"><div><div class="eyebrow">Creator workspace</div><h2 id="reportTitle" style="margin:3px 0 0">Exam report</h2></div><button id="backReports" class="btn secondary small">All exams</button></div>
+      <div class="card section"><div class="between"><div><div class="muted">Exam Code</div><strong id="reportCode">—</strong></div><button id="refreshReports" class="btn secondary small">Refresh results</button></div><div class="tablewrap section"><table><thead><tr><th>Attempt</th><th>Submitted</th><th>Score</th><th>Correct</th><th>Wrong</th><th>Unanswered</th></tr></thead><tbody id="reportRows"><tr><td colspan="6">Loading…</td></tr></tbody></table></div><p id="reportSummary" class="muted"></p><div id="reportMsg"></div></div>
+    </section>
+
+    <section id="examView" class="hidden">
+      <div class="between"><div><div class="eyebrow">Student examination</div><h2 id="studentExamTitle" style="margin:3px 0 0">Exam</h2><div id="studentExamMeta" class="muted"></div></div><div class="timer" id="timer">--:--</div></div>
+      <div class="notice warn">Your answers are saved to Firebase. Your teacher processes scores from the Creator Reports screen. Do not close this tab before submitting.</div>
+      <div id="studentQuestions" class="section"></div>
+      <div class="card"><div class="between"><span class="muted" id="answeredCount">0 answered</span><button id="submitExamBtn" class="btn success">Submit Exam</button></div><div id="submitMsg" aria-live="polite"></div></div>
+    </section>
+
+    <section id="resultView" class="hidden"><div class="card result"><div class="eyebrow">Exam result</div><h2 id="resultTitle">Submitted successfully</h2><div id="resultScore" class="score">—</div><p id="resultMeta" class="muted"></p><div class="row" style="justify-content:center;margin-top:20px"><button data-home class="btn">Back to Home</button></div><div class="notice">In Spark mode, your teacher processes the score in the creator dashboard. Correct answers are not shown in this student view.</div></div></section>
+  </main>
+  <footer class="footer">Vidhya AI · Online Exam Platform · Keep learning</footer>
+</div>
+<script type="module">
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
+  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signInAnonymously, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+  import { getFirestore, doc, getDoc, setDoc, addDoc, collection, getDocs, query, where, updateDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+
+  const firebaseConfig = {
+    apiKey: 'AIzaSyCn-SHIVe5dA56-i3sB7edb3vMfceAsH64',
+    authDomain: 'vidhya-exam2.firebaseapp.com',
+    projectId: 'vidhya-exam2',
+    storageBucket: 'vidhya-exam2.firebasestorage.app',
+    messagingSenderId: '1046612122262',
+    appId: '1:1046612122262:web:4706dc7046d451265e80b7',
+    measurementId: 'G-FPD829V9C6'
+  };
+  const $ = id => document.getElementById(id);
+  const views = ['homeView','authView','creatorView','builderView','reportsView','examView','resultView'];
+  let app, auth, db, currentExamCode='', currentExam=null, currentQuestionCount=0, authMode='login', timerHandle=null, submitBusy=false, selectedExamCode='', currentDeadline=0;
+  const esc = (s='') => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function show(id){views.forEach(v=>$(v).classList.toggle('hidden',v!==id));window.scrollTo({top:0,behavior:'smooth'});}
+  function msg(id,text,type='notice'){ $(id).innerHTML=text?`<div class="${type}">${esc(text)}</div>`:''; }
+  function busy(btn,yes,label='Please wait…'){if(yes){btn.dataset.old=btn.textContent;btn.disabled=true;btn.innerHTML=`<span class="loader"></span>${esc(label)}`;}else{btn.disabled=false;btn.textContent=btn.dataset.old||'Continue';}}
+  // Avoid leaving mobile users stuck on an endless spinner when Firestore/network setup is incomplete.
+  function withTimeout(promise,ms,label){return Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error(label)),ms))]);}
+  function normalizePhone(raw){let d=String(raw||'').replace(/\D/g,'');if(d.startsWith('0091'))d=d.slice(4);else if(d.startsWith('91')&&d.length===12)d=d.slice(2);else if(d.length===11&&d.startsWith('0'))d=d.slice(1);if(!/^[6-9]\d{9}$/.test(d))throw new Error('Enter a valid 10-digit Indian mobile number.');return '+91'+d;}
+  function phoneAlias(phone){return 'p'+phone.replace(/\D/g,'')+'@creators.vidhya.invalid';}
+  function errorText(e){const c=e?.code||'';if(c.includes('already-exists'))return 'This account or submission already exists.';if(c.includes('permission-denied'))return 'Firestore denied this action. Check that the latest firestore.rules are deployed.';if(c.includes('unauthenticated'))return 'Please sign in and try again.';if(c.includes('not-found'))return 'Exam code not found. Check the code.';if(c.includes('email-already-in-use'))return 'This mobile number already has a creator account. Return to Login.';if(c.includes('invalid-credential')||c.includes('wrong-password'))return 'Mobile number or password is incorrect.';return e?.message||'Something went wrong. Please try again.';}
+  function configReady(){return !!firebaseConfig.apiKey&&!!firebaseConfig.projectId;}
+  if(configReady()){
+    try{app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);$('statusDot').classList.add('ok');$('statusText').textContent='Firebase connected · Spark mode';}
+    catch(e){$('statusText').textContent='Firebase setup error';console.error(e);}
+  }else{$('statusText').textContent='Firebase config required';}
+
+  $('creatorBtn').addEventListener('click',()=>{authMode='login';renderAuthMode();show('authView');});
+  $('authSwitch').addEventListener('click',()=>{authMode=authMode==='login'?'register':'login';renderAuthMode();});
+  function renderAuthMode(){$('authTitle').textContent=authMode==='login'?'Creator Login':'Create Creator Account';$('authSubmit').textContent=authMode==='login'?'Login':'Create account';$('authSwitchText').textContent=authMode==='login'?'New creator? Create your account first.':'Already registered? Return to login.';$('authSwitch').textContent=authMode==='login'?'CREATE NEW CREATOR ACCOUNT':'BACK TO CREATOR LOGIN';msg('authMsg','');}
+  $('authSubmit').addEventListener('click',async()=>{
+    if(!auth){msg('authMsg','Firebase configuration is missing.','notice error');return;}
+    const btn=$('authSubmit');busy(btn,true,authMode==='login'?'Logging in…':'Creating account…');
+    try{
+      const phone=normalizePhone($('creatorPhone').value),password=$('creatorPassword').value;if(password.length<6)throw new Error('Password must contain at least 6 characters.');
+      const email=phoneAlias(phone);let credential;
+      if(authMode==='register')credential=await withTimeout(createUserWithEmailAndPassword(auth,email,password),15000,'Firebase Authentication is taking too long. Check internet and Authentication > Email/Password.');else credential=await withTimeout(signInWithEmailAndPassword(auth,email,password),15000,'Firebase Authentication is taking too long. Check internet and Authentication settings.');
+      // No separate creator-profile write is required in Spark mode. The authenticated UID owns exams.
+      await loadCreatorDashboard();
+    }catch(e){msg('authMsg',errorText(e),'notice error');}
+    finally{busy(btn,false);}
+  });
+  $('creatorLogout').addEventListener('click',async()=>{await signOut(auth);show('homeView');});
+
+  function makeCode(){const a=new Uint8Array(5);crypto.getRandomValues(a);return 'VID'+Array.from(a,x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();}
+  $('createExamBtn').addEventListener('click',async()=>{
+    const btn=$('createExamBtn');busy(btn,true,'Creating exam…');
+    try{
+      const title=$('examTitle').value.trim(),durationMinutes=Number($('examDuration').value);if(title.length<3)throw new Error('Enter an exam title (at least 3 characters).');if(!Number.isInteger(durationMinutes)||durationMinutes<1||durationMinutes>300)throw new Error('Duration must be 1–300 minutes.');
+      let code,ref;for(let i=0;i<5;i++){code=makeCode();ref=doc(db,'exams',code);if(!(await getDoc(ref)).exists())break;if(i===4)throw new Error('Could not create a unique code. Try again.');}
+      await setDoc(ref,{code,title,durationMinutes,status:'draft',ownerUid:auth.currentUser.uid,questionCount:0,createdAt:serverTimestamp()});currentExamCode=code;currentExam={title,durationMinutes,status:'draft'};currentQuestionCount=0;openBuilder();
+    }catch(e){msg('createMsg',errorText(e),'notice error');}finally{busy(btn,false);}
+  });
+  function openBuilder(){$('builderTitle').textContent=currentExam.title;$('builderCode').textContent=currentExamCode;$('questionCount').textContent=currentQuestionCount+' questions';['questionText','opt0','opt1','opt2','opt3'].forEach(id=>$(id).value='');msg('questionMsg','');show('builderView');}
+  $('copyCode').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(currentExamCode);msg('questionMsg','Exam code copied.','notice good');}catch{msg('questionMsg','Copy is unavailable. Select the code manually.','notice');}});
+  $('addQuestionBtn').addEventListener('click',async()=>{
+    const btn=$('addQuestionBtn');busy(btn,true,'Adding…');
+    try{
+      const question=$('questionText').value.trim(),options=[0,1,2,3].map(i=>$('opt'+i).value.trim()),correctIndex=Number($('correctOption').value),marks=Number($('questionMarks').value),negativeMarks=Number($('questionNegative').value);
+      if(question.length<3||options.some(x=>!x))throw new Error('Enter the question and all four options.');if(!Number.isInteger(correctIndex)||correctIndex<0||correctIndex>3)throw new Error('Select the correct option.');if(!(marks>0)||negativeMarks<0)throw new Error('Marks must be positive and negative marks cannot be below zero.');
+      const qref=await addDoc(collection(db,'exams',currentExamCode,'questions'),{question,options,marks,negativeMarks,createdAt:serverTimestamp()});
+      await setDoc(doc(db,'exams',currentExamCode,'answerKeys',qref.id),{correctIndex});
+      currentQuestionCount++;await updateDoc(doc(db,'exams',currentExamCode),{questionCount:currentQuestionCount});$('questionCount').textContent=currentQuestionCount+' questions';['questionText','opt0','opt1','opt2','opt3'].forEach(id=>$(id).value='');msg('questionMsg','Question added. Answer key is stored separately from student-visible questions.','notice good');
+    }catch(e){msg('questionMsg',errorText(e),'notice error');}finally{busy(btn,false);}
+  });
+  $('publishBtn').addEventListener('click',async()=>{
+    if(!confirm('Publish this exam? Students with the code can start.'))return;const btn=$('publishBtn');busy(btn,true,'Publishing…');
+    try{if(currentQuestionCount<1)throw new Error('Add at least one question before publishing.');await updateDoc(doc(db,'exams',currentExamCode),{status:'published',publishedAt:serverTimestamp()});msg('publishMsg','Published! Share this code: '+currentExamCode,'notice good');await loadCreatorDashboard();}
+    catch(e){msg('publishMsg',errorText(e),'notice error');}finally{busy(btn,false);}
+  });
+  $('backDashboard').addEventListener('click',loadCreatorDashboard);$('backReports').addEventListener('click',loadCreatorDashboard);$('refreshExams').addEventListener('click',loadCreatorDashboard);
+  async function loadCreatorDashboard(){if(!auth?.currentUser||auth.currentUser.isAnonymous){show('authView');return;}show('creatorView');$('examList').innerHTML='<div class="item muted">Loading your exams…</div>';try{const q=query(collection(db,'exams'),where('ownerUid','==',auth.currentUser.uid));const snap=await withTimeout(getDocs(q),12000,'Creator signed in, but Firestore did not respond within 12 seconds. Confirm Firestore Database exists and the latest firestore.rules are Published.');const exams=snap.docs.map(d=>d.data()).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));renderExamList(exams);}catch(e){$('examList').innerHTML=`<div class="notice error">${esc(errorText(e))}</div><p class="muted">Authentication may already be successful. Check Firestore Database and published rules, then tap Refresh.</p>`;}}
+  function renderExamList(exams){
+    if(!exams.length){$('examList').innerHTML='<div class="item muted">No exams yet. Create your first exam above.</div>';return;}
+    $('examList').innerHTML=exams.map(e=>`<div class="item"><div class="between"><div><b>${esc(e.title)}</b><div class="muted">Code: <strong>${esc(e.code)}</strong> · ${Number(e.durationMinutes)} minutes · ${Number(e.questionCount)||0} questions</div></div><span class="pill">${esc(e.status||'draft')}</span></div><div class="row" style="margin-top:10px">${e.status==='draft'?`<button class="btn small" data-edit="${esc(e.code)}">Add questions</button>`:''}<button class="btn secondary small" data-report="${esc(e.code)}">View report</button><button class="btn secondary small" data-copy="${esc(e.code)}">Copy code</button></div></div>`).join('');
+    $('examList').querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',async()=>{const e=exams.find(x=>x.code===b.dataset.edit);currentExamCode=e.code;currentExam=e;const qs=await getDocs(collection(db,'exams',e.code,'questions'));currentQuestionCount=qs.size;openBuilder();}));
+    $('examList').querySelectorAll('[data-report]').forEach(b=>b.addEventListener('click',()=>loadReports(b.dataset.report)));
+    $('examList').querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);alert('Exam code copied: '+b.dataset.copy);}catch{alert('Exam code: '+b.dataset.copy);}}));
+  }
+  async function loadReports(code){
+    selectedExamCode=code;try{
+      const er=await getDoc(doc(db,'exams',code));if(!er.exists())throw new Error('Exam not found.');const exam=er.data();$('reportTitle').textContent=exam.title;$('reportCode').textContent=code;
+      const [subSnap,qSnap,keySnap]=await Promise.all([getDocs(collection(db,'exams',code,'submissions')),getDocs(collection(db,'exams',code,'questions')),getDocs(collection(db,'exams',code,'answerKeys'))]);
+      const keys={};keySnap.forEach(d=>keys[d.id]=d.data().correctIndex);const questions=qSnap.docs.map(d=>({id:d.id,...d.data()}));const rows=[];
+      for(const sdoc of subSnap.docs){const s=sdoc.data();let score=0,correctCount=0,wrongCount=0,unansweredCount=0,totalMarks=0;for(const q of questions){totalMarks+=Number(q.marks)||0;const ans=s.answers?.[q.id];if(ans===undefined||ans===null){unansweredCount++;}else if(Number(ans)===Number(keys[q.id])){score+=Number(q.marks);correctCount++;}else{score-=Number(q.negativeMarks)||0;wrongCount++;}}
+        score=Math.max(0,score);const result={score,totalMarks,correctCount,wrongCount,unansweredCount,processedAt:serverTimestamp()};await setDoc(doc(db,'exams',code,'results',sdoc.id),result);rows.push({uid:sdoc.id,submittedAt:s.submittedAt?.toDate?.()||null,...result});
+      }
+      $('reportRows').innerHTML=rows.length?rows.map((x,i)=>`<tr><td>Candidate ${i+1}</td><td>${esc(x.submittedAt?x.submittedAt.toLocaleString():'—')}</td><td><b>${x.score.toFixed(2)} / ${x.totalMarks.toFixed(2)}</b></td><td>${x.correctCount}</td><td>${x.wrongCount}</td><td>${x.unansweredCount}</td></tr>`).join(''):'<tr><td colspan="6" class="muted">No submitted attempts yet.</td></tr>';
+      $('reportSummary').textContent=`${rows.length} submission(s). Scores were calculated in the creator dashboard and saved for students to view. Refresh recalculates results.`;msg('reportMsg','Scores processed and saved. Students can now check their results using the same browser session.','notice good');show('reportsView');
+    }catch(e){msg('reportMsg',errorText(e),'notice error');show('reportsView');}
+  }
+  $('refreshReports').addEventListener('click',()=>loadReports(selectedExamCode));
+  $('joinBtn').addEventListener('click',startStudentExam);$('joinCode').addEventListener('keydown',e=>{if(e.key==='Enter')startStudentExam();});
+  async function startStudentExam(){
+    if(!auth){msg('joinMsg','Firebase configuration is missing.','notice error');return;}const code=$('joinCode').value.trim().toUpperCase();if(!/^VID[A-F0-9]{10}$/.test(code)){msg('joinMsg','Enter a valid Vidhya AI exam code.','notice error');return;}const btn=$('joinBtn');busy(btn,true,'Checking exam…');
+    try{
+      if(auth.currentUser&&!auth.currentUser.isAnonymous)await signOut(auth);if(!auth.currentUser)await signInAnonymously(auth);
+      const er=await getDoc(doc(db,'exams',code));if(!er.exists()||er.data().status!=='published')throw new Error('Published exam not found. Check the exam code.');const exam=er.data();
+      const uid=auth.currentUser.uid,subRef=doc(db,'exams',code,'submissions',uid),resultRef=doc(db,'exams',code,'results',uid);const [sub,result]=await Promise.all([getDoc(subRef),getDoc(resultRef)]);
+      if(sub.exists()){if(result.exists())showResult(result.data(),exam.title);else{currentExamCode=code;$('resultTitle').textContent=exam.title;$('resultScore').textContent='Pending';$('resultMeta').textContent='Your answers are submitted. Your teacher must process the report before the score appears.';show('resultView');}return;}
+      const qSnap=await getDocs(collection(db,'exams',code,'questions'));const questions=qSnap.docs.map(d=>({id:d.id,...d.data()}));if(!questions.length)throw new Error('This exam has no questions yet.');
+      currentExamCode=code;currentExam={...exam,questions};currentDeadline=Date.now()+Number(exam.durationMinutes)*60000;localStorage.setItem('vidhyaActiveExamCode',code);renderStudentExam({title:exam.title,durationMinutes:exam.durationMinutes,questions});show('examView');startTimer();
+    }catch(e){msg('joinMsg',errorText(e),'notice error');}finally{busy(btn,false);}
+  }
+  function renderStudentExam(r){$('studentExamTitle').textContent=r.title;$('studentExamMeta').textContent=`${r.questions.length} questions · ${r.durationMinutes} minutes`;$('studentQuestions').innerHTML=r.questions.map((q,i)=>`<article class="qcard" data-qid="${esc(q.id)}"><h4>${i+1}. ${esc(q.question)}</h4><div class="muted">${Number(q.marks)} mark(s) · ${Number(q.negativeMarks)} negative</div>${q.options.map((o,j)=>`<label class="option"><input type="radio" name="answer-${esc(q.id)}" value="${j}"><span><b>${'ABCD'[j]}.</b> ${esc(o)}</span></label>`).join('')}</article>`).join('');$('studentQuestions').querySelectorAll('input[type=radio]').forEach(i=>i.addEventListener('change',updateAnswered));const saved=JSON.parse(localStorage.getItem('vidhyaAnswers_'+currentExamCode)||'{}');for(const [qid,val] of Object.entries(saved)){const input=$('studentQuestions').querySelector(`input[name="answer-${CSS.escape(qid)}"][value="${Number(val)}"]`);if(input)input.checked=true;}updateAnswered();msg('submitMsg','');}
+  function updateAnswered(){const saved={};$('studentQuestions').querySelectorAll('.qcard').forEach(card=>{const checked=card.querySelector('input:checked');if(checked)saved[card.dataset.qid]=Number(checked.value);});if(currentExamCode)localStorage.setItem('vidhyaAnswers_'+currentExamCode,JSON.stringify(saved));const total=$('studentQuestions').querySelectorAll('.qcard').length,answered=$('studentQuestions').querySelectorAll('input[type=radio]:checked').length;$('answeredCount').textContent=`${answered} of ${total} answered`;}
+  function readAnswers(){const answers={};$('studentQuestions').querySelectorAll('.qcard').forEach(card=>{const qid=card.dataset.qid,checked=card.querySelector('input:checked');if(checked)answers[qid]=Number(checked.value);});return answers;}
+  function startTimer(){clearInterval(timerHandle);const tick=()=>{const left=Math.max(0,currentDeadline-Date.now()),s=Math.ceil(left/1000),m=Math.floor(s/60),ss=s%60;$('timer').textContent=String(m).padStart(2,'0')+':'+String(ss).padStart(2,'0');if(left<=0){clearInterval(timerHandle);submitExam(true);}};tick();timerHandle=setInterval(tick,1000);}
+  $('submitExamBtn').addEventListener('click',()=>submitExam(false));
+  async function submitExam(auto){
+    if(submitBusy)return;if(!auto&&!confirm('Submit your answers now? You cannot submit again from this account.'))return;submitBusy=true;clearInterval(timerHandle);const btn=$('submitExamBtn');busy(btn,true,'Submitting…');
+    try{
+      const answers=readAnswers(),uid=auth.currentUser.uid;await setDoc(doc(db,'exams',currentExamCode,'submissions',uid),{uid,answers,submittedAt:serverTimestamp()});localStorage.removeItem('vidhyaActiveExamCode');localStorage.removeItem('vidhyaAnswers_'+currentExamCode);$('resultTitle').textContent=currentExam?.title||'Exam submitted';$('resultScore').textContent='Pending';$('resultMeta').textContent='Submission saved. Your teacher will process the report; then re-enter this exam code on this same browser to view your score.';show('resultView');
+    }catch(e){msg('submitMsg',errorText(e),'notice error');if(Date.now()<currentDeadline+90000)startTimer();}finally{submitBusy=false;busy(btn,false);}
+  }
+  function showResult(r,title){clearInterval(timerHandle);$('resultTitle').textContent=title||'Exam result';$('resultScore').textContent=`${Number(r.score).toFixed(2)} / ${Number(r.totalMarks).toFixed(2)}`;$('resultMeta').textContent=`Correct: ${r.correctCount} · Wrong: ${r.wrongCount} · Unanswered: ${r.unansweredCount}`;show('resultView');}
+  document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>{clearInterval(timerHandle);show('homeView');}));
+  if(auth){onAuthStateChanged(auth,async user=>{if(user?.isAnonymous){const code=localStorage.getItem('vidhyaActiveExamCode');if(code&&$('examView').classList.contains('hidden')){try{$('joinCode').value=code;await startStudentExam();}catch(e){console.warn('Could not resume attempt:',e);}}}});}
+</script>
+</body>
+</html>
