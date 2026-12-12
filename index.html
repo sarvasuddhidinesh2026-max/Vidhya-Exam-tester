@@ -1,371 +1,470 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#101828">
-  <meta name="description" content="Vidhya AI Online Exam Platform - Firebase Spark edition">
-  <title>Vidhya AI | Online Exams</title>
-  <style>
-    :root{--bg:#0b1220;--panel:#111c2f;--panel2:#17243a;--line:#263650;--text:#edf3ff;--muted:#9aabc4;--blue:#5b8cff;--cyan:#54d2c4;--red:#ff7373;--green:#4ed5a1;--gold:#ffc86b;--radius:18px}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#18345a 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
-    button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{width:min(1100px,100% - 28px);margin:auto;padding:24px 0 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:11px}.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:#071325;font-weight:900;font-size:21px}.brand h1{font-size:18px;line-height:1.15;margin:0}.brand small{color:var(--muted);font-size:12px}.status{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px}.dot{width:8px;height:8px;border-radius:50%;background:var(--gold)}.dot.ok{background:var(--green)}
-    .hero{padding:34px 28px;background:linear-gradient(120deg,rgba(50,92,160,.45),rgba(38,132,139,.18)),var(--panel);border:1px solid var(--line);border-radius:24px;margin-bottom:18px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}.hero h2{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}.hero p{color:var(--muted);max-width:650px;margin:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent),var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;min-width:0}.card h3{margin:0 0 8px;font-size:19px}.card p{margin:0 0 15px;color:var(--muted)}.icon{font-size:27px;margin-bottom:10px}.btn{border:0;border-radius:12px;background:linear-gradient(120deg,var(--blue),#4774db);color:white;padding:12px 17px;font-weight:750;box-shadow:0 8px 22px rgba(44,94,190,.15)}.btn:hover{filter:brightness(1.08)}.btn.secondary{background:#243651;color:var(--text);box-shadow:none;border:1px solid #314866}.btn.success{background:linear-gradient(120deg,#1b9c83,#32b98e)}.btn.danger{background:#702f3d}.btn.small{padding:8px 11px;font-size:13px}.btn.full{width:100%}.btn:disabled{opacity:.5;cursor:not-allowed}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{display:flex;align-items:center;justify-content:space-between;gap:12px}.field{display:grid;gap:6px;margin:12px 0}.field label{color:#c9d7eb;font-size:13px;font-weight:650}.field input,.field textarea,.field select{width:100%;border:1px solid #344963;background:#0c1728;color:var(--text);border-radius:11px;padding:12px 13px;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #5b8cff22}.field textarea{min-height:82px;resize:vertical}.field small,.muted{color:var(--muted);font-size:12px}.hidden{display:none!important}.notice{padding:12px 14px;border-radius:12px;background:#1c2d46;border:1px solid #314967;color:#cfe0ff;font-size:13px;margin:12px 0}.notice.warn{background:#3a2a1b;border-color:#79552c;color:#ffe0a8}.notice.error{background:#3e202b;border-color:#733b4a;color:#ffd4dc}.notice.good{background:#15362f;border-color:#286c5b;color:#b9ffea}.section{margin-top:18px}.section h3{margin:0 0 12px}.divider{height:1px;background:var(--line);margin:18px 0}.list{display:grid;gap:10px}.item{border:1px solid var(--line);background:#0d192b;border-radius:13px;padding:13px}.pill{border:1px solid #3c526e;border-radius:999px;padding:3px 9px;font-size:11px;color:#c3d5ef}.qcard{border:1px solid var(--line);background:#101d30;border-radius:15px;padding:16px;margin:13px 0}.qcard h4{margin:0 0 12px;font-size:16px}.option{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid #30425c;border-radius:11px;margin:8px 0;background:#0d192b}.option input{margin-top:4px;accent-color:var(--blue)}.option span{overflow-wrap:anywhere}.timer{font-variant-numeric:tabular-nums;font-size:22px;font-weight:850;color:var(--gold);padding:6px 11px;border:1px solid #775c2d;border-radius:11px;background:#32291a}.result{text-align:center;padding:28px}.score{font-size:54px;font-weight:900;letter-spacing:-2px;color:var(--green)}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line);vertical-align:top}th{color:#b8c9e0;background:#15243a}.footer{text-align:center;color:#70839f;font-size:12px;margin-top:24px}.loader{display:inline-block;width:15px;height:15px;border:2px solid #ffffff50;border-top-color:white;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-3px;margin-right:7px}@keyframes spin{to{transform:rotate(360deg)}}.pdf-frame{width:100%;height:min(70vh,760px);border:1px solid var(--line);border-radius:12px;background:#fff}.keyrow{display:grid;grid-template-columns:minmax(90px,1fr) minmax(150px,1.6fr) 100px 100px;gap:10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#0d192b}.checks{display:flex;gap:12px;flex-wrap:wrap}.checks label{display:flex;gap:4px;align-items:center;font-size:13px}.checks input{accent-color:var(--blue)}.history-score{color:var(--green);font-weight:800}
-    @media(max-width:700px){.wrap{width:calc(100% - 20px);padding-top:16px}.grid{grid-template-columns:1fr}.hero{padding:25px 19px}.card{padding:18px}.top{margin-bottom:18px}.score{font-size:46px}.keyrow{grid-template-columns:1fr 1fr}.pdf-frame{height:60vh}}
-  </style>
-</head>
-<body>
-<div class="wrap">
-  <header class="top"><div class="brand"><div class="logo">V</div><div><h1>VIDHYA AI</h1><small>Online Examination Platform</small></div></div><div class="status"><span id="statusDot" class="dot"></span><span id="statusText">Connecting to Firebase…</span></div></header>
-  <main>
-    <section id="homeView">
-      <div class="hero"><div class="eyebrow">Learn · Test · Grow</div><h2>One platform.<br>Better learning.</h2><p>PDF-based online examinations, student accounts, teacher-controlled results, and basic browser anti-cheat monitoring.</p></div>
-      <div class="grid">
-        <article class="card"><div class="icon">🎓</div><h3>Student Portal</h3><p>Create a student account once, sign in with your mobile number and password, and view your exam history.</p><button id="studentBtn" class="btn full">Student Login / Register</button><div class="notice">Student identity: name, roll number and mobile number. SMS OTP is not used in this Spark version.</div></article>
-        <article class="card"><div class="icon">🧑‍🏫</div><h3>Creator Portal</h3><p>Create PDF-based exams, set one or multiple correct options, review student reports, and publish results.</p><button id="creatorBtn" class="btn secondary full">Creator Login / Register</button><div class="notice">Creator sign-in uses mobile number + password. Creator accounts must also be approved in Firestore admins/{UID}.</div></article>
-      </div>
-    </section>
+rules_version = '2';
 
-    <section id="authView" class="hidden"><div class="card" style="max-width:520px;margin:auto"><div class="between"><h3 id="authTitle">Creator Login</h3><button class="btn secondary small" data-home>Home</button></div><div class="notice warn">No SMS OTP is sent. Use a mobile number you control. The mobile number is used as the account login ID.</div><div class="field"><label for="creatorPhone">Indian mobile number</label><input id="creatorPhone" inputmode="tel" maxlength="16" placeholder="10-digit mobile number" autocomplete="tel"></div><div class="field"><label for="creatorPassword">Password</label><input id="creatorPassword" type="password" minlength="6" placeholder="At least 6 characters" autocomplete="current-password"></div><button id="authSubmit" class="btn full">Login</button><div class="notice" style="margin-top:18px;text-align:center"><strong id="authSwitchText">New creator? Create your account first.</strong><button id="authSwitch" class="btn secondary full" style="margin-top:12px;min-height:52px;font-size:17px">CREATE NEW CREATOR ACCOUNT</button></div><div id="authMsg" aria-live="polite"></div></div></section>
+service cloud.firestore {
+  match /databases/{database}/documents {
 
-    <section id="studentAuthView" class="hidden"><div class="card" style="max-width:560px;margin:auto"><div class="between"><h3 id="studentAuthTitle">Student Login</h3><button class="btn secondary small" data-home>Home</button></div><div id="studentRegisterFields" class="hidden"><div class="field"><label for="studentName">Student full name</label><input id="studentName" maxlength="80" autocomplete="name" placeholder="Enter full name"></div><div class="field"><label for="studentRoll">Roll number</label><input id="studentRoll" maxlength="30" placeholder="Enter roll number"></div></div><div class="field"><label for="studentPhone">Mobile number</label><input id="studentPhone" inputmode="tel" maxlength="16" placeholder="10-digit Indian mobile number" autocomplete="tel"></div><div class="field"><label for="studentPassword">Password</label><input id="studentPassword" type="password" minlength="6" placeholder="At least 6 characters" autocomplete="current-password"></div><button id="studentAuthSubmit" class="btn full">Login</button><div class="notice" style="margin-top:18px;text-align:center"><strong id="studentAuthSwitchText">New student? Create your account first.</strong><button id="studentAuthSwitch" class="btn secondary full" style="margin-top:12px">CREATE STUDENT ACCOUNT</button></div><div id="studentAuthMsg" aria-live="polite"></div></div></section>
+    // Authentication aliases are created by index.html:
+    // p + 91 + 10-digit phone + @creators.vidhya.invalid
+    // s + 91 + 10-digit phone + @students.vidhya.invalid
+    function signedIn() {
+      return request.auth != null;
+    }
 
-    <section id="creatorView" class="hidden"><div class="between"><div><div class="eyebrow">Creator workspace</div><h2 style="margin:3px 0 0">Your exams</h2></div><button id="creatorLogout" class="btn secondary small">Sign out</button></div><div class="grid section"><div class="card"><h3>Create a new PDF exam</h3><div class="field"><label for="examTitle">Exam title</label><input id="examTitle" maxlength="90" placeholder="e.g. Intermediate Physics - Unit Test"></div><div class="field"><label for="examDuration">Duration (minutes)</label><input id="examDuration" type="number" min="1" max="300" value="60"></div><button id="createExamBtn" class="btn full">Create Exam</button><div id="createMsg" aria-live="polite"></div></div><div class="card"><h3>Exam workflow</h3><p>1. Create a draft exam.<br>2. Upload the question PDF or add a public PDF link.<br>3. Set A/B/C/D answer keys and marks.<br>4. Publish the exam code to students.<br>5. Review reports and publish results separately.</p><div class="notice warn">For large exams, use a public HTTPS PDF hosted on a reliable CDN. Firestore PDF upload is limited to 600 KB and is for small tests only. 100-question exams are supported in this version.</div></div></div><div class="section"><div class="between"><h3>Recent exams</h3><button id="refreshExams" class="btn secondary small">Refresh</button></div><div id="examList" class="list"><div class="item muted">Loading exams…</div></div></div></section>
+    function isCreatorAccount() {
+      return signedIn()
+        && request.auth.token.email is string
+        && request.auth.token.email.matches('^p91[6-9][0-9]{9}@creators\\.vidhya\\.invalid$');
+    }
 
-    <section id="builderView" class="hidden"><div class="between"><div><div class="eyebrow">PDF exam builder</div><h2 id="builderTitle" style="margin:3px 0 0">New exam</h2></div><button id="backDashboard" class="btn secondary small">All exams</button></div><div class="card section"><div class="between"><div><div class="muted">Unique Exam Code</div><div id="builderCode" style="font-size:25px;letter-spacing:1px;font-weight:900">—</div></div><button id="copyCode" class="btn secondary small">Copy code</button></div><div class="notice">Upload the question paper PDF. This version supports 1 to 200 questions per exam; 100 is the default. Select one or more correct options for every question.</div><div class="field"><label for="paperFile">Question paper PDF (maximum 600 KB; CDN URL recommended for large classes)</label><input id="paperFile" type="file" accept="application/pdf,.pdf"><small>Use a compact PDF. The app stores this small file in Firestore, not Firebase Storage.</small></div><div class="field"><label for="paperUrl">OR public PDF URL (HTTPS)</label><input id="paperUrl" type="url" placeholder="https://.../question-paper.pdf"><small>Use a direct, publicly viewable PDF link. This is the alternative for larger PDFs.</small></div><div class="field"><label for="keyQuestionCount">Total questions in PDF (100 default; up to 200)</label><input id="keyQuestionCount" type="number" min="1" max="200" value="100"></div><div class="row"><button id="generateKeysBtn" class="btn secondary">Generate Answer Key Fields</button><span id="questionCount" class="pill">0 questions saved</span></div><div id="keyRows" class="section"></div><div id="questionMsg" aria-live="polite"></div><div class="divider"></div><div class="between"><div><b>Save paper and answer key</b><div class="muted">Every question must have at least one correct option.</div></div><button id="saveKeysBtn" class="btn">Save PDF & Answer Key</button></div><div class="divider"></div><div class="between"><div><b>Publish this exam</b><div class="muted">Publish only after saving the PDF and all answer keys.</div></div><button id="publishBtn" class="btn success">Publish Exam</button></div><div id="publishMsg" aria-live="polite"></div></div></section>
+    function isStudentAccount() {
+      return signedIn()
+        && request.auth.token.email is string
+        && request.auth.token.email.matches('^s91[6-9][0-9]{9}@students\\.vidhya\\.invalid$');
+    }
 
-    <section id="reportsView" class="hidden"><div class="between"><div><div class="eyebrow">Creator workspace</div><h2 id="reportTitle" style="margin:3px 0 0">Exam report</h2></div><button id="backReports" class="btn secondary small">All exams</button></div><div class="card section"><div class="between"><div><div class="muted">Exam Code</div><strong id="reportCode">—</strong></div><button id="refreshReports" class="btn secondary small">Refresh report</button></div><div id="reportSummary" class="notice">Loading report…</div><div class="tablewrap section"><table><thead><tr><th>Rank</th><th>Student</th><th>Roll number</th><th>Mobile</th><th>Submitted</th><th>Score</th><th>Correct</th><th>Wrong</th><th>Unanswered</th><th>Focus flags</th></tr></thead><tbody id="reportRows"><tr><td colspan="10">Loading…</td></tr></tbody></table></div><div class="row section"><button id="publishResultsBtn" class="btn success">Publish Results to Students</button><span id="resultsPublishState" class="pill">Not published</span></div><div id="reportMsg" aria-live="polite"></div><div class="notice warn">Scores are calculated in the creator's browser in this Spark version. They are not server-side verified. Students cannot read answer keys or unpublished result documents.</div></div></section>
+    function creatorApproved() {
+      return isCreatorAccount()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.approved == true;
+    }
 
-    <section id="studentView" class="hidden"><div class="between"><div><div class="eyebrow">Student workspace</div><h2 id="studentWelcome" style="margin:3px 0 0">Student Portal</h2></div><button id="studentLogout" class="btn secondary small">Sign out</button></div><div class="grid section"><div class="card"><h3>Join an exam</h3><div class="field"><label for="joinCode">Exam Code</label><input id="joinCode" maxlength="20" placeholder="Example: VID0123456789" autocapitalize="characters" autocomplete="off"></div><button id="joinBtn" class="btn full">Enter Exam</button><div id="joinMsg" aria-live="polite"></div></div><div class="card"><h3>Your identity</h3><div id="studentIdentity" class="muted"></div><div class="notice">Your exam attempts and published scores are linked to this student account. Other students cannot view your history.</div></div></div><div class="section"><div class="between"><h3>My exam history</h3><button id="refreshHistory" class="btn secondary small">Refresh</button></div><div id="historyList" class="list"><div class="item muted">Loading history…</div></div></div></section>
+    function studentProfileExists(uid) {
+      return isStudentAccount()
+        && request.auth.uid == uid
+        && exists(/databases/$(database)/documents/students/$(uid));
+    }
 
-    <section id="examView" class="hidden"><div class="between"><div><div class="eyebrow">Student examination</div><h2 id="studentExamTitle" style="margin:3px 0 0">Exam</h2><div id="studentExamMeta" class="muted"></div></div><div class="timer" id="timer">--:--</div></div><div class="notice warn">Read the PDF and answer carefully. Tab/app focus changes are recorded as informational flags only. They do not auto-submit your exam. Phone notifications, calls, and browser interruptions may create false flags. The exam deadline is based on a Firestore server timestamp. Answers sync to Firestore as you work; if you leave and return after time expires, the app attempts final submission using the last saved answers.</div><div id="antiCheatMsg" class="notice warn" aria-live="polite">Focus monitoring is informational only. Leaving this tab/app for 5 seconds or more records a flag; it will not submit your exam. It may produce false positives and cannot prove cheating.</div><div id="paperContainer" class="section"></div><div id="studentQuestions" class="section"></div><div class="card"><div class="between"><span class="muted" id="answeredCount">0 answered</span><span class="muted" id="answerSaveStatus" aria-live="polite">Not saved yet</span><button id="submitExamBtn" class="btn success">Submit Exam</button></div><div id="submitMsg" aria-live="polite"></div></div></section>
+    function studentProfile(uid) {
+      return get(/databases/$(database)/documents/students/$(uid)).data;
+    }
 
-    <section id="resultView" class="hidden"><div class="card result"><div class="eyebrow">Exam submission</div><h2 id="resultTitle">Submitted successfully</h2><div id="resultScore" class="score">Pending</div><p id="resultMeta" class="muted"></p><div class="row" style="justify-content:center;margin-top:20px"><button id="resultHomeBtn" class="btn">My Student Portal</button></div><div class="notice">Your score and ranking will appear in My Exam History only after your teacher publishes the results.</div></div></section>
-  </main><footer class="footer">Vidhya AI · Online Exam Platform · Keep learning</footer>
-</div>
-<script type="module">
-  import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
-  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
-  import { getFirestore, doc, getDoc, setDoc, collection, getDocs, query, where, updateDoc, serverTimestamp, writeBatch } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+    function validStudentProfile(uid) {
+      return studentProfileExists(uid)
+        && studentProfile(uid).name is string
+        && studentProfile(uid).name.size() >= 2
+        && studentProfile(uid).name.size() <= 80
+        && studentProfile(uid).rollNumber is string
+        && studentProfile(uid).rollNumber.size() >= 1
+        && studentProfile(uid).rollNumber.size() <= 30
+        && studentProfile(uid).phone is string
+        && studentProfile(uid).phone.matches('^\\+91[6-9][0-9]{9}$');
+    }
 
-  const firebaseConfig = {
-    apiKey: 'AIzaSyCn-SHIVe5dA56-i3sB7edb3vMfceAsH64',
-    authDomain: 'vidhya-exam2.firebaseapp.com',
-    projectId: 'vidhya-exam2',
-    storageBucket: 'vidhya-exam2.firebasestorage.app',
-    messagingSenderId: '1046612122262',
-    appId: '1:1046612122262:web:4706dc7046d451265e80b7',
-    measurementId: 'G-FPD829V9C6'
-  };
-  const $ = id => document.getElementById(id);
-  const views = ['homeView','authView','studentAuthView','creatorView','builderView','reportsView','studentView','examView','resultView'];
-  const PDF_LIMIT = 600 * 1024;
-  const MAX_QUESTIONS = 200;
-  const FOCUS_GRACE_MS = 5000;
-  let app,auth,db,currentExamCode='',currentExam=null,currentQuestionCount=0,authMode='login',studentAuthMode='login',timerHandle=null,submitBusy=false,joinBusy=false,selectedExamCode='',currentDeadline=0,studentProfile=null,reportRowsCache=[],studentProfileRepair=false,studentProfileRepairPhone='',answerSaveTimer=null,answerSaveChain=Promise.resolve();
-  let focusLostAt=0,focusLossSource='visibility',focusViolationCount=0;
-  const esc = (s='') => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  function show(id){views.forEach(v=>$(v).classList.toggle('hidden',v!==id));window.scrollTo({top:0,behavior:'smooth'});}
-  function msg(id,text,type='notice'){ $(id).innerHTML=text?`<div class="${type}">${esc(text)}</div>`:''; }
-  function busy(btn,yes,label='Please wait…'){if(yes){btn.dataset.old=btn.textContent;btn.disabled=true;btn.innerHTML=`<span class="loader"></span>${esc(label)}`;}else{btn.disabled=false;btn.textContent=btn.dataset.old||'Continue';}}
-  function withTimeout(promise,ms,label){return Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error(label)),ms))]);}
-  function normalizePhone(raw){let d=String(raw||'').replace(/\D/g,'');if(d.startsWith('0091'))d=d.slice(4);else if(d.startsWith('91')&&d.length===12)d=d.slice(2);else if(d.length===11&&d.startsWith('0'))d=d.slice(1);if(!/^[6-9]\d{9}$/.test(d))throw new Error('Enter a valid 10-digit Indian mobile number.');return '+91'+d;}
-  function creatorAlias(phone){return 'p'+phone.replace(/\D/g,'')+'@creators.vidhya.invalid';}
-  function studentAlias(phone){return 's'+phone.replace(/\D/g,'')+'@students.vidhya.invalid';}
-  function errorText(e){const c=e?.code||'';if(c.includes('permission-denied'))return 'Firestore Rules rejected this action. Check creator approval in admins/{UID}, student account access, exam status, and the submission deadline.';if(c.includes('unauthenticated'))return 'Please sign in and try again.';if(c.includes('not-found'))return 'Exam code or required document not found.';if(c.includes('email-already-in-use'))return 'This mobile number already has an account. Return to Login.';if(c.includes('invalid-credential')||c.includes('wrong-password')||c.includes('user-not-found'))return 'Mobile number or password is incorrect.';if(c.includes('weak-password'))return 'Password must contain at least 6 characters.';if(c.includes('failed-precondition'))return 'Firestore setup is incomplete. Check that Firestore Database is enabled.';return e?.message||'Something went wrong. Please try again.';}
-  function configReady(){return !!firebaseConfig.apiKey&&!!firebaseConfig.projectId;}
-  if(configReady()){try{app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);$('statusDot').classList.add('ok');$('statusText').textContent='Firebase connected';}catch(e){$('statusText').textContent='Firebase setup error';console.error(e);}}else{$('statusText').textContent='Firebase config required';}
+    function examDoc(code) {
+      return /databases/$(database)/documents/exams/$(code);
+    }
 
-  // Creator authentication
-  $('creatorBtn').addEventListener('click',()=>{authMode='login';renderAuthMode();show('authView');});
-  $('authSwitch').addEventListener('click',()=>{authMode=authMode==='login'?'register':'login';renderAuthMode();});
-  function renderAuthMode(){$('authTitle').textContent=authMode==='login'?'Creator Login':'Create Creator Account';$('authSubmit').textContent=authMode==='login'?'Login':'Create account';$('authSwitchText').textContent=authMode==='login'?'New creator? Create your account first.':'Already registered? Return to login.';$('authSwitch').textContent=authMode==='login'?'CREATE NEW CREATOR ACCOUNT':'BACK TO CREATOR LOGIN';msg('authMsg','');}
-  $('authSubmit').addEventListener('click',async()=>{
-    if(!auth){msg('authMsg','Firebase configuration is missing.','notice error');return;}const btn=$('authSubmit');busy(btn,true,authMode==='login'?'Logging in…':'Creating account…');
-    try{const phone=normalizePhone($('creatorPhone').value),password=$('creatorPassword').value;if(password.length<6)throw new Error('Password must contain at least 6 characters.');const email=creatorAlias(phone);if(authMode==='register')await withTimeout(createUserWithEmailAndPassword(auth,email,password),15000,'Authentication timeout. Check Authentication > Email/Password.');else await withTimeout(signInWithEmailAndPassword(auth,email,password),15000,'Authentication timeout. Check Authentication > Email/Password.');await loadCreatorDashboard();}
-    catch(e){msg('authMsg',errorText(e),'notice error');}finally{busy(btn,false);}
-  });
-  $('creatorLogout').addEventListener('click',async()=>{await signOut(auth);show('homeView');});
+    function ownsExam(code) {
+      return creatorApproved()
+        && exists(examDoc(code))
+        && get(examDoc(code)).data.ownerUid == request.auth.uid;
+    }
 
-  // Student authentication and identity profile
-  $('studentBtn').addEventListener('click',()=>{studentAuthMode='login';renderStudentAuthMode();show('studentAuthView');});
-  $('studentAuthSwitch').addEventListener('click',()=>{studentAuthMode=studentAuthMode==='login'?'register':'login';renderStudentAuthMode();});
-  function renderStudentAuthMode(){studentProfileRepair=false;$('studentAuthSwitch').classList.remove('hidden');const reg=studentAuthMode==='register';$('studentAuthTitle').textContent=reg?'Create Student Account':'Student Login';$('studentRegisterFields').classList.toggle('hidden',!reg);$('studentAuthSubmit').textContent=reg?'Create account':'Login';$('studentAuthSwitchText').textContent=reg?'Already registered? Return to login.':'New student? Create your account first.';$('studentAuthSwitch').textContent=reg?'BACK TO STUDENT LOGIN':'CREATE STUDENT ACCOUNT';msg('studentAuthMsg','');}
-  function enableStudentProfileRepair(phone){
-    studentProfileRepair=true;
-    studentProfileRepairPhone=phone;
-    $('studentRegisterFields').classList.remove('hidden');
-    $('studentAuthTitle').textContent='Complete Student Profile';
-    $('studentAuthSubmit').textContent='Save Student Profile';
-    $('studentAuthSwitch').classList.add('hidden');
-    msg('studentAuthMsg','Your login account exists, but its student profile is missing. Enter your name and roll number, then save the profile.','notice warn');
-  }
-  $('studentAuthSubmit').addEventListener('click',async()=>{
-    if(!auth){msg('studentAuthMsg','Firebase configuration is missing.','notice error');return;}
-    const btn=$('studentAuthSubmit');
-    busy(btn,true,studentProfileRepair?'Saving profile…':(studentAuthMode==='register'?'Creating account…':'Logging in…'));
-    try{
-      if(studentProfileRepair){
-        if(!auth.currentUser)throw new Error('Your session expired. Please log in again.');
-        const name=$('studentName').value.trim(),rollNumber=$('studentRoll').value.trim();
-        if(name.length<2||name.length>80||rollNumber.length<1||rollNumber.length>30)throw new Error('Enter a valid full name and roll number.');
-        await setDoc(doc(db,'students',auth.currentUser.uid),{name,rollNumber,phone:studentProfileRepairPhone,createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
-        studentProfile={name,rollNumber,phone:studentProfileRepairPhone};
-        studentProfileRepair=false;
-        await loadStudentDashboard();
-        return;
+    function publishedExam(code) {
+      return validStudentProfile(request.auth.uid)
+        && exists(examDoc(code))
+        && get(examDoc(code)).data.status == 'published';
+    }
+
+    function attemptDoc(code, uid) {
+      return /databases/$(database)/documents/exams/$(code)/attempts/$(uid);
+    }
+
+    function submissionDoc(code, uid) {
+      return /databases/$(database)/documents/exams/$(code)/submissions/$(uid);
+    }
+
+    function withinDeadline(code, uid) {
+      return exists(attemptDoc(code, uid))
+        && get(attemptDoc(code, uid)).data.uid == uid
+        && get(attemptDoc(code, uid)).data.examCode == code
+        && get(attemptDoc(code, uid)).data.startedAt is timestamp
+        && exists(examDoc(code))
+        && get(examDoc(code)).data.durationMinutes is int
+        && request.time <= get(attemptDoc(code, uid)).data.startedAt
+          + duration.value(get(examDoc(code)).data.durationMinutes, 'm')
+          + duration.value(90, 's');
+    }
+
+    function validStudentProfileWrite() {
+      return request.resource.data.keys().hasOnly([
+          'name', 'rollNumber', 'phone', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'name', 'rollNumber', 'phone', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 80
+        && request.resource.data.rollNumber is string
+        && request.resource.data.rollNumber.size() >= 1
+        && request.resource.data.rollNumber.size() <= 30
+        && request.resource.data.phone is string
+        && request.resource.data.phone.matches('^\\+91[6-9][0-9]{9}$')
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    function validPaper() {
+      return request.resource.data.updatedAt == request.time
+        && request.resource.data.mimeType == 'application/pdf'
+        && request.resource.data.fileName is string
+        && request.resource.data.fileName.size() <= 200
+        && (
+          (
+            request.resource.data.type == 'dataUrl'
+            && request.resource.data.keys().hasOnly([
+              'type', 'dataUrl', 'fileName', 'mimeType', 'sizeBytes', 'updatedAt'
+            ])
+            && request.resource.data.dataUrl is string
+            && request.resource.data.dataUrl.matches('^data:application/pdf;base64,.*$')
+            && request.resource.data.dataUrl.size() <= 850000
+            && request.resource.data.sizeBytes is int
+            && request.resource.data.sizeBytes > 0
+            && request.resource.data.sizeBytes <= 614400
+          )
+          ||
+          (
+            request.resource.data.type == 'url'
+            && request.resource.data.keys().hasOnly([
+              'type', 'url', 'fileName', 'mimeType', 'updatedAt'
+            ])
+            && request.resource.data.url is string
+            && request.resource.data.url.matches('^https://.*$')
+            && request.resource.data.url.size() <= 2048
+          )
+        );
+    }
+
+    function validQuestion() {
+      return request.resource.data.keys().hasOnly([
+          'question', 'questionNumber', 'options', 'marks', 'negativeMarks', 'createdAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'question', 'questionNumber', 'options', 'marks', 'negativeMarks', 'createdAt'
+        ])
+        && request.resource.data.question is string
+        && request.resource.data.question.size() >= 1
+        && request.resource.data.question.size() <= 200
+        && request.resource.data.questionNumber is int
+        && request.resource.data.questionNumber >= 1
+        && request.resource.data.questionNumber <= 200
+        && request.resource.data.options == ['A', 'B', 'C', 'D']
+        && request.resource.data.marks is number
+        && request.resource.data.marks > 0
+        && request.resource.data.marks <= 100
+        && request.resource.data.negativeMarks is number
+        && request.resource.data.negativeMarks >= 0
+        && request.resource.data.negativeMarks <= 100
+        && request.resource.data.createdAt == request.time;
+    }
+
+    function validAnswerKey() {
+      return request.resource.data.keys().hasOnly(['correctOptions', 'updatedAt'])
+        && request.resource.data.keys().hasAll(['correctOptions', 'updatedAt'])
+        && request.resource.data.correctOptions is list
+        && request.resource.data.correctOptions.size() >= 1
+        && request.resource.data.correctOptions.size() <= 4
+        && request.resource.data.correctOptions.hasOnly([0, 1, 2, 3])
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    function validAnswers(answers) {
+      return answers is map
+        && answers.size() <= 200
+        && answers.keys().hasOnly([
+          'q001','q002','q003','q004','q005','q006','q007','q008','q009','q010',
+          'q011','q012','q013','q014','q015','q016','q017','q018','q019','q020',
+          'q021','q022','q023','q024','q025','q026','q027','q028','q029','q030',
+          'q031','q032','q033','q034','q035','q036','q037','q038','q039','q040',
+          'q041','q042','q043','q044','q045','q046','q047','q048','q049','q050',
+          'q051','q052','q053','q054','q055','q056','q057','q058','q059','q060',
+          'q061','q062','q063','q064','q065','q066','q067','q068','q069','q070',
+          'q071','q072','q073','q074','q075','q076','q077','q078','q079','q080',
+          'q081','q082','q083','q084','q085','q086','q087','q088','q089','q090',
+          'q091','q092','q093','q094','q095','q096','q097','q098','q099','q100',
+          'q101','q102','q103','q104','q105','q106','q107','q108','q109','q110',
+          'q111','q112','q113','q114','q115','q116','q117','q118','q119','q120',
+          'q121','q122','q123','q124','q125','q126','q127','q128','q129','q130',
+          'q131','q132','q133','q134','q135','q136','q137','q138','q139','q140',
+          'q141','q142','q143','q144','q145','q146','q147','q148','q149','q150',
+          'q151','q152','q153','q154','q155','q156','q157','q158','q159','q160',
+          'q161','q162','q163','q164','q165','q166','q167','q168','q169','q170',
+          'q171','q172','q173','q174','q175','q176','q177','q178','q179','q180',
+          'q181','q182','q183','q184','q185','q186','q187','q188','q189','q190',
+          'q191','q192','q193','q194','q195','q196','q197','q198','q199','q200'
+        ]);
+    }
+
+    function validDraft(uid) {
+      return request.resource.data.keys().hasOnly(['uid', 'answers', 'updatedAt'])
+        && request.resource.data.keys().hasAll(['uid', 'answers', 'updatedAt'])
+        && request.resource.data.uid == uid
+        && validAnswers(request.resource.data.answers)
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    function validSubmission(uid, code) {
+      return request.resource.data.keys().hasOnly([
+          'uid', 'answers', 'studentName', 'rollNumber', 'studentPhone',
+          'autoSubmitted', 'focusViolationCount', 'submissionReason', 'submittedAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'uid', 'answers', 'studentName', 'rollNumber', 'studentPhone',
+          'autoSubmitted', 'focusViolationCount', 'submissionReason', 'submittedAt'
+        ])
+        && request.resource.data.uid == uid
+        && validAnswers(request.resource.data.answers)
+        && request.resource.data.studentName == studentProfile(uid).name
+        && request.resource.data.rollNumber == studentProfile(uid).rollNumber
+        && request.resource.data.studentPhone == studentProfile(uid).phone
+        && request.resource.data.autoSubmitted is bool
+        && request.resource.data.focusViolationCount is int
+        && request.resource.data.focusViolationCount >= 0
+        && request.resource.data.focusViolationCount <= 10
+        && request.resource.data.submissionReason in ['manual', 'timer']
+        && request.resource.data.submittedAt == request.time
+        && withinDeadline(code, uid);
+    }
+
+    function validResult(uid, code) {
+      return request.resource.data.keys().hasOnly([
+          'uid', 'score', 'totalMarks', 'correctCount', 'wrongCount',
+          'unansweredCount', 'rank', 'processedAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'uid', 'score', 'totalMarks', 'correctCount', 'wrongCount',
+          'unansweredCount', 'rank', 'processedAt'
+        ])
+        && request.resource.data.uid == uid
+        && request.resource.data.score is number
+        && request.resource.data.score >= 0
+        && request.resource.data.totalMarks is number
+        && request.resource.data.totalMarks > 0
+        && request.resource.data.score <= request.resource.data.totalMarks
+        && request.resource.data.correctCount is int
+        && request.resource.data.correctCount >= 0
+        && request.resource.data.wrongCount is int
+        && request.resource.data.wrongCount >= 0
+        && request.resource.data.unansweredCount is int
+        && request.resource.data.unansweredCount >= 0
+        && request.resource.data.rank is int
+        && request.resource.data.rank >= 1
+        && request.resource.data.processedAt == request.time
+        && exists(submissionDoc(code, uid));
+    }
+
+    // Creator approval documents are provisioned manually by the project owner.
+    // Clients can read only their own approval record; no client can write approvals.
+    match /admins/{uid} {
+      allow get: if isCreatorAccount() && request.auth.uid == uid;
+      allow list: if false;
+      allow create, update, delete: if false;
+    }
+
+    // Student registration and profile repair both create this document.
+    match /students/{uid} {
+      allow get: if isStudentAccount() && request.auth.uid == uid;
+      allow list: if false;
+      allow create: if isStudentAccount()
+        && request.auth.uid == uid
+        && validStudentProfileWrite();
+      allow update, delete: if false;
+    }
+
+    match /exams/{code} {
+      allow get: if (ownsExam(code))
+        || (publishedExam(code));
+
+      // The Creator dashboard query filters ownerUid == the signed-in UID.
+      allow list: if creatorApproved()
+        && resource.data.ownerUid == request.auth.uid;
+
+      allow create: if creatorApproved()
+        && request.resource.data.keys().hasOnly([
+          'code', 'title', 'durationMinutes', 'status', 'examMode',
+          'ownerUid', 'questionCount', 'resultsPublished', 'createdAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'code', 'title', 'durationMinutes', 'status', 'examMode',
+          'ownerUid', 'questionCount', 'resultsPublished', 'createdAt'
+        ])
+        && request.resource.data.code == code
+        && code.matches('^VID[A-F0-9]{10}$')
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 3
+        && request.resource.data.title.size() <= 120
+        && request.resource.data.durationMinutes is int
+        && request.resource.data.durationMinutes >= 1
+        && request.resource.data.durationMinutes <= 300
+        && request.resource.data.status == 'draft'
+        && request.resource.data.examMode == 'pdf'
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.questionCount == 0
+        && request.resource.data.resultsPublished == false
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if ownsExam(code) && (
+        (
+          resource.data.status == 'draft'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['answerKeySaved'])
+          && request.resource.data.answerKeySaved == false
+        )
+        ||
+        (
+          resource.data.status == 'draft'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'questionCount', 'examMode', 'answerKeySaved'
+          ])
+          && request.resource.data.questionCount is int
+          && request.resource.data.questionCount >= 1
+          && request.resource.data.questionCount <= 200
+          && request.resource.data.examMode == 'pdf'
+          && request.resource.data.answerKeySaved == true
+        )
+        ||
+        (
+          resource.data.status == 'draft'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'status', 'resultsPublished', 'publishedAt'
+          ])
+          && request.resource.data.status == 'published'
+          && request.resource.data.resultsPublished == false
+          && request.resource.data.publishedAt == request.time
+          && resource.data.answerKeySaved == true
+          && resource.data.questionCount is int
+          && resource.data.questionCount >= 1
+          && resource.data.questionCount <= 200
+          && exists(/databases/$(database)/documents/exams/$(code)/paper/document)
+        )
+        ||
+        (
+          resource.data.status == 'published'
+          && resource.data.resultsPublished == false
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'resultsPublished', 'resultsPublishedAt'
+          ])
+          && request.resource.data.resultsPublished == true
+          && request.resource.data.resultsPublishedAt == request.time
+        )
+      );
+
+      allow delete: if false;
+
+      match /paper/{paperId} {
+        allow get: if paperId == 'document'
+          && (ownsExam(code) || publishedExam(code));
+        allow list: if false;
+        allow create, update: if paperId == 'document'
+          && ownsExam(code)
+          && get(examDoc(code)).data.status == 'draft'
+          && validPaper();
+        allow delete: if false;
       }
-      const phone=normalizePhone($('studentPhone').value),password=$('studentPassword').value;
-      if(password.length<6)throw new Error('Password must contain at least 6 characters.');
-      const email=studentAlias(phone);
-      if(studentAuthMode==='register'){
-        const name=$('studentName').value.trim(),rollNumber=$('studentRoll').value.trim();
-        if(name.length<2||name.length>80||rollNumber.length<1||rollNumber.length>30)throw new Error('Enter a valid full name and roll number.');
-        const credential=await withTimeout(createUserWithEmailAndPassword(auth,email,password),15000,'Authentication timed out. Check Authentication > Email/Password.');
-        studentProfileRepairPhone=phone;
-        try{
-          await setDoc(doc(db,'students',credential.user.uid),{name,rollNumber,phone,createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
-          studentProfile={name,rollNumber,phone};
-        }catch(profileError){
-          enableStudentProfileRepair(phone);
-          throw new Error('The account was created, but the profile could not be saved. Check your connection and tap Save Student Profile.');
-        }
-      }else{
-        const credential=await withTimeout(signInWithEmailAndPassword(auth,email,password),15000,'Authentication timed out. Check Authentication > Email/Password.');
-        const profileSnap=await getDoc(doc(db,'students',credential.user.uid));
-        if(!profileSnap.exists()){
-          enableStudentProfileRepair(phone);
-          return;
-        }
-        studentProfile=profileSnap.data();
-        if(studentProfile.phone!==phone)throw new Error('The saved profile mobile number does not match this login.');
-      }
-      await loadStudentDashboard();
-    }catch(e){msg('studentAuthMsg',errorText(e),'notice error');}
-    finally{busy(btn,false);if(studentProfileRepair){btn.textContent='Save Student Profile';}}
-  });
-  $('studentLogout').addEventListener('click',async()=>{await signOut(auth);studentProfile=null;show('homeView');});
-  async function loadStudentDashboard(){if(!auth?.currentUser||auth.currentUser.isAnonymous||!studentProfile){show('studentAuthView');return;}$('studentWelcome').textContent='Welcome, '+studentProfile.name;$('studentIdentity').innerHTML=`<b>${esc(studentProfile.name)}</b><br>Roll number: ${esc(studentProfile.rollNumber)}<br>Mobile: ${esc(studentProfile.phone)}`;show('studentView');await loadStudentHistory();}
-  async function loadStudentHistory(){if(!auth?.currentUser)return;$('historyList').innerHTML='<div class="item muted">Loading your exam history…</div>';try{const snap=await getDocs(collection(db,'studentHistory',auth.currentUser.uid,'attempts'));const attempts=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.submittedAt?.seconds||0)-(a.submittedAt?.seconds||0));if(!attempts.length){$('historyList').innerHTML='<div class="item muted">No exam attempts yet.</div>';return;}const cards=[];for(const a of attempts){let result=null,published=false;try{const examSnap=await getDoc(doc(db,'exams',a.examCode));published=!!(examSnap.exists()&&examSnap.data().resultsPublished);if(published){const rs=await getDoc(doc(db,'exams',a.examCode,'results',auth.currentUser.uid));if(rs.exists())result=rs.data();}}catch(e){console.warn('Could not load one history result',e);}cards.push(`<div class="item"><div class="between"><b>${esc(a.examTitle||a.examCode)}</b><span class="pill">${published?'Results published':'Submitted · Results pending'}</span></div><div class="muted">Code: ${esc(a.examCode)} · Submitted: ${esc(a.submittedAt?.toDate?.()?.toLocaleString?.()||'—')}</div>${result?`<div class="history-score">Score: ${Number(result.score||0).toFixed(2)} / ${Number(result.totalMarks||0).toFixed(2)} · Rank: ${result.rank?esc(result.rank):'—'}</div><div class="muted">Correct: ${Number(result.correctCount||0)} · Wrong: ${Number(result.wrongCount||0)} · Unanswered: ${Number(result.unansweredCount||0)}</div>`:'<div class="muted">Your teacher has not published this exam result yet.</div>'}</div>`);} $('historyList').innerHTML=cards.join('');}catch(e){$('historyList').innerHTML=`<div class="notice error">${esc(errorText(e))}</div>`;}}
-  $('refreshHistory').addEventListener('click',loadStudentHistory);
 
-  // Exam creation and builder
-  function makeCode(){const a=new Uint8Array(5);crypto.getRandomValues(a);return 'VID'+Array.from(a,x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();}
-  $('createExamBtn').addEventListener('click',async()=>{const btn=$('createExamBtn');busy(btn,true,'Creating exam…');try{const title=$('examTitle').value.trim(),durationMinutes=Number($('examDuration').value);if(title.length<3)throw new Error('Enter an exam title (at least 3 characters).');if(!Number.isInteger(durationMinutes)||durationMinutes<1||durationMinutes>300)throw new Error('Duration must be 1–300 minutes.');let code,ref;for(let i=0;i<5;i++){code=makeCode();ref=doc(db,'exams',code);if(!(await getDoc(ref)).exists())break;if(i===4)throw new Error('Could not create a unique code. Try again.');}await setDoc(ref,{code,title,durationMinutes,status:'draft',examMode:'pdf',ownerUid:auth.currentUser.uid,questionCount:0,resultsPublished:false,createdAt:serverTimestamp()});currentExamCode=code;currentExam={code,title,durationMinutes,status:'draft',examMode:'pdf'};currentQuestionCount=0;openBuilder();}catch(e){msg('createMsg',errorText(e),'notice error');}finally{busy(btn,false);}});
-  function openBuilder(){$('builderTitle').textContent=currentExam.title;$('builderCode').textContent=currentExamCode;$('keyQuestionCount').value=Math.min(MAX_QUESTIONS,Math.max(1,currentQuestionCount||100));$('keyRows').innerHTML='';$('paperFile').value='';$('paperUrl').value='';msg('questionMsg','');$('questionCount').textContent=currentQuestionCount+' questions saved';loadSavedBuilderData().catch(e=>msg('questionMsg',errorText(e),'notice error'));show('builderView');}
-  async function loadSavedBuilderData(){const [pSnap,qSnap,kSnap]=await Promise.all([getDoc(doc(db,'exams',currentExamCode,'paper','document')),getDocs(collection(db,'exams',currentExamCode,'questions')),getDocs(collection(db,'exams',currentExamCode,'answerKeys'))]);if(pSnap.exists()){$('paperUrl').value=pSnap.data().url||'';$('paperUrl').placeholder=pSnap.data().fileName?'Existing uploaded file: '+pSnap.data().fileName:'https://.../question-paper.pdf';}if(qSnap.size){currentQuestionCount=qSnap.size;$('keyQuestionCount').value=qSnap.size;const keys={};kSnap.forEach(d=>keys[d.id]=d.data());const qs=qSnap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.questionNumber-b.questionNumber);renderKeyRows(qs.map((q,i)=>({number:q.questionNumber||i+1,marks:q.marks,negativeMarks:q.negativeMarks,correctOptions:keys[q.id]?.correctOptions||(keys[q.id]?.correctIndex!==undefined?[Number(keys[q.id].correctIndex)]:[])})));$('questionCount').textContent=qSnap.size+' questions saved';}}
-  function renderKeyRows(rows){$('keyRows').innerHTML=rows.map(q=>`<div class="keyrow" data-qnum="${q.number}"><div><b>Question ${q.number}</b></div><div class="checks">${['A','B','C','D'].map((letter,i)=>`<label><input type="checkbox" data-correct="${i}" ${q.correctOptions.includes(i)?'checked':''}>${letter}</label>`).join('')}</div><div class="field" style="margin:0"><label>Marks</label><input data-marks type="number" min="0.25" max="100" step="0.25" value="${Number(q.marks)||4}"></div><div class="field" style="margin:0"><label>Negative</label><input data-negative type="number" min="0" max="100" step="0.25" value="${Number(q.negativeMarks)||0}"></div></div>`).join('');}
-  $('generateKeysBtn').addEventListener('click',()=>{const count=Number($('keyQuestionCount').value);if(!Number.isInteger(count)||count<1||count>MAX_QUESTIONS){msg('questionMsg','Question count must be from 1 to 200.','notice error');return;}const old=[...$('keyRows').querySelectorAll('.keyrow')].map(row=>({number:Number(row.dataset.qnum),marks:Number(row.querySelector('[data-marks]').value),negativeMarks:Number(row.querySelector('[data-negative]').value),correctOptions:[...row.querySelectorAll('[data-correct]:checked')].map(x=>Number(x.dataset.correct))}));const rows=Array.from({length:count},(_,i)=>old.find(x=>x.number===i+1)||({number:i+1,marks:4,negativeMarks:1,correctOptions:[]}));renderKeyRows(rows);msg('questionMsg',`Created ${count} answer-key rows. Tick every correct option for each question.`,'notice good');});
-  $('copyCode').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(currentExamCode);msg('questionMsg','Exam code copied.','notice good');}catch{msg('questionMsg','Copy is unavailable. Select the code manually.','notice');}});
-  function fileToDataUrl(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(new Error('Could not read the selected PDF.'));reader.readAsDataURL(file);});}
-  $('saveKeysBtn').addEventListener('click',async()=>{const btn=$('saveKeysBtn');busy(btn,true,'Saving paper and answer key…');try{
-      const rows=[...$('keyRows').querySelectorAll('.keyrow')];if(!rows.length)throw new Error('Generate answer-key rows first.');const count=rows.length;if(count<1||count>MAX_QUESTIONS)throw new Error('This version supports 1 to 200 questions per exam.');
-      const file=$('paperFile').files?.[0]||null,url=$('paperUrl').value.trim();let paperData={};if(file){if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf'))throw new Error('Select a PDF file.');if(file.size>PDF_LIMIT)throw new Error('PDF is larger than 600 KB. Host it as a public HTTPS PDF and paste its URL instead.');paperData={type:'dataUrl',dataUrl:await fileToDataUrl(file),fileName:file.name,mimeType:'application/pdf',sizeBytes:file.size,updatedAt:serverTimestamp()};}else if(url){if(!/^https:\/\//i.test(url))throw new Error('PDF URL must begin with https://');paperData={type:'url',url,fileName:'Hosted PDF',mimeType:'application/pdf',updatedAt:serverTimestamp()};}else{const oldPaper=await getDoc(doc(db,'exams',currentExamCode,'paper','document'));if(oldPaper.exists())paperData=oldPaper.data();else throw new Error('Upload the question paper PDF or enter a public HTTPS PDF URL.');}
-      const normalized=rows.map((row,i)=>{const correctOptions=[...row.querySelectorAll('[data-correct]:checked')].map(x=>Number(x.dataset.correct)).sort();const marks=Number(row.querySelector('[data-marks]').value),negativeMarks=Number(row.querySelector('[data-negative]').value);if(!correctOptions.length)throw new Error(`Select at least one correct option for Question ${i+1}.`);if(!(marks>0)||negativeMarks<0||!Number.isFinite(marks)||!Number.isFinite(negativeMarks))throw new Error(`Check marks for Question ${i+1}.`);return {number:i+1,correctOptions,marks,negativeMarks};});
-      await updateDoc(doc(db,'exams',currentExamCode),{answerKeySaved:false});
-      await setDoc(doc(db,'exams',currentExamCode,'paper','document'),paperData);
-      const [oldQ,oldK]=await Promise.all([getDocs(collection(db,'exams',currentExamCode,'questions')),getDocs(collection(db,'exams',currentExamCode,'answerKeys'))]);
-      const ids=new Set(normalized.map(x=>'q'+String(x.number).padStart(3,'0')));
-      const staleRefs=[...oldQ.docs,...oldK.docs].filter(d=>!ids.has(d.id)).map(d=>d.ref);
-      // Delete stale records separately. Keep every write batch comfortably below Firestore limits.
-      for(let i=0;i<staleRefs.length;i+=200){const deleteBatch=writeBatch(db);for(const ref of staleRefs.slice(i,i+200))deleteBatch.delete(ref);await deleteBatch.commit();}
-      // 100 questions per batch = 200 documents plus timestamp transforms.
-      for(let i=0;i<normalized.length;i+=100){const batch=writeBatch(db);for(const q of normalized.slice(i,i+100)){const id='q'+String(q.number).padStart(3,'0');batch.set(doc(db,'exams',currentExamCode,'questions',id),{question:'Question '+q.number,questionNumber:q.number,options:['A','B','C','D'],marks:q.marks,negativeMarks:q.negativeMarks,createdAt:serverTimestamp()});batch.set(doc(db,'exams',currentExamCode,'answerKeys',id),{correctOptions:q.correctOptions,updatedAt:serverTimestamp()});}await batch.commit();}
-      await updateDoc(doc(db,'exams',currentExamCode),{questionCount:count,examMode:'pdf',answerKeySaved:true});currentQuestionCount=count;$('questionCount').textContent=count+' questions saved';msg('questionMsg','PDF and all answer keys saved successfully. Multiple correct answers are supported.','notice good');
-    }catch(e){msg('questionMsg',errorText(e),'notice error');}finally{busy(btn,false);}});
-  $('publishBtn').addEventListener('click',async()=>{
-    if(!confirm('Publish this exam? Students with the code can start.'))return;
-    const btn=$('publishBtn');busy(btn,true,'Checking and publishing…');
-    try{
-      const [qSnap,kSnap,pSnap,examSnap]=await Promise.all([
-        getDocs(collection(db,'exams',currentExamCode,'questions')),
-        getDocs(collection(db,'exams',currentExamCode,'answerKeys')),
-        getDoc(doc(db,'exams',currentExamCode,'paper','document')),
-        getDoc(doc(db,'exams',currentExamCode))
-      ]);
-      if(!examSnap.exists())throw new Error('Exam record is missing.');
-      const exam=examSnap.data(),count=Number(exam.questionCount||0);
-      if(!pSnap.exists()||!qSnap.size||!exam.answerKeySaved||count<1||count>MAX_QUESTIONS||qSnap.size!==count||kSnap.size!==count){
-        throw new Error('The PDF, question count, and answer-key count do not match. Save the complete paper and all keys again before publishing.');
+      match /questions/{questionId} {
+        allow get, list: if ownsExam(code) || publishedExam(code);
+        allow create, update: if ownsExam(code)
+          && get(examDoc(code)).data.status == 'draft'
+          && questionId.matches('^q[0-9]{3}$')
+          && validQuestion();
+        allow delete: if ownsExam(code)
+          && get(examDoc(code)).data.status == 'draft'
+          && questionId.matches('^q[0-9]{3}$');
       }
-      const qIds=new Set(qSnap.docs.map(d=>d.id)),kIds=new Set(kSnap.docs.map(d=>d.id));
-      for(let n=1;n<=count;n++){
-        const id='q'+String(n).padStart(3,'0');
-        if(!qIds.has(id)||!kIds.has(id))throw new Error('A question or answer key is missing: '+id+'. Please save again.');
-      }
-      if(exam.status!=='draft')throw new Error('This exam is already published and cannot be edited.');
-      await updateDoc(doc(db,'exams',currentExamCode),{status:'published',resultsPublished:false,publishedAt:serverTimestamp()});
-      msg('publishMsg','Exam published successfully. Share this code: '+currentExamCode,'notice good');
-      await loadCreatorDashboard();
-    }catch(e){msg('publishMsg',errorText(e),'notice error');}
-    finally{busy(btn,false);}
-  });
 
-  // Creator dashboard and reports
-  $('backDashboard').addEventListener('click',loadCreatorDashboard);$('backReports').addEventListener('click',loadCreatorDashboard);$('refreshExams').addEventListener('click',loadCreatorDashboard);
-  async function loadCreatorDashboard(){
-    if(!auth?.currentUser||auth.currentUser.isAnonymous){show('authView');return;}
-    try{
-      const approval=await getDoc(doc(db,'admins',auth.currentUser.uid));
-      if(!approval.exists()){
-        show('authView');
-        msg('authMsg','Creator account is not approved yet. Ask the project owner to add your Firebase Authentication UID as a document ID in Firestore > admins. No exam data can be accessed until approval.','notice warn');
-        return;
+      match /answerKeys/{questionId} {
+        allow get, list: if ownsExam(code);
+        allow create, update: if ownsExam(code)
+          && get(examDoc(code)).data.status == 'draft'
+          && questionId.matches('^q[0-9]{3}$')
+          && validAnswerKey();
+        allow delete: if ownsExam(code)
+          && get(examDoc(code)).data.status == 'draft'
+          && questionId.matches('^q[0-9]{3}$');
       }
-      show('creatorView');
-      $('examList').innerHTML='<div class="item muted">Loading your exams…</div>';
-      const q=query(collection(db,'exams'),where('ownerUid','==',auth.currentUser.uid));
-      const snap=await withTimeout(getDocs(q),12000,'Creator signed in, but Firestore did not respond. Check Database and Firestore Rules.');
-      const exams=snap.docs.map(d=>d.data()).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
-      renderExamList(exams);
-    }catch(e){
-      show('authView');
-      msg('authMsg',errorText(e),'notice error');
+
+      match /attempts/{uid} {
+        allow get: if isStudentAccount() && request.auth.uid == uid;
+        allow list: if false;
+        allow create: if validStudentProfile(uid)
+          && request.auth.uid == uid
+          && publishedExam(code)
+          && !exists(attemptDoc(code, uid))
+          && !exists(submissionDoc(code, uid))
+          && request.resource.data.keys().hasOnly(['uid', 'examCode', 'startedAt'])
+          && request.resource.data.keys().hasAll(['uid', 'examCode', 'startedAt'])
+          && request.resource.data.uid == uid
+          && request.resource.data.examCode == code
+          && request.resource.data.startedAt == request.time;
+        allow update, delete: if false;
+      }
+
+      match /answerDrafts/{uid} {
+        allow get: if validStudentProfile(uid)
+          && request.auth.uid == uid
+          && withinDeadline(code, uid);
+        allow list: if false;
+        allow create, update: if validStudentProfile(uid)
+          && request.auth.uid == uid
+          && publishedExam(code)
+          && withinDeadline(code, uid)
+          && !exists(submissionDoc(code, uid))
+          && validDraft(uid);
+        allow delete: if false;
+      }
+
+      match /submissions/{uid} {
+        allow get: if (isStudentAccount() && request.auth.uid == uid)
+          || ownsExam(code);
+        allow list: if ownsExam(code);
+        allow create: if validStudentProfile(uid)
+          && request.auth.uid == uid
+          && publishedExam(code)
+          && !exists(submissionDoc(code, uid))
+          && validSubmission(uid, code);
+        allow update, delete: if false;
+      }
+
+      match /results/{uid} {
+        allow get: if (validStudentProfile(uid)
+            && request.auth.uid == uid
+            && publishedExam(code)
+            && get(examDoc(code)).data.resultsPublished == true)
+          || ownsExam(code);
+        allow list: if ownsExam(code);
+        allow create, update: if ownsExam(code)
+          && get(examDoc(code)).data.resultsPublished == false
+          && validResult(uid, code);
+        allow delete: if false;
+      }
+    }
+
+    // Submission and history are committed together by index.html in one batch.
+    match /studentHistory/{uid}/attempts/{code} {
+      allow get, list: if isStudentAccount() && request.auth.uid == uid;
+      allow create: if validStudentProfile(uid)
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly([
+          'uid', 'examCode', 'examTitle', 'resultsPublished', 'submittedAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'uid', 'examCode', 'examTitle', 'resultsPublished', 'submittedAt'
+        ])
+        && request.resource.data.uid == uid
+        && request.resource.data.examCode == code
+        && request.resource.data.examTitle is string
+        && request.resource.data.resultsPublished == false
+        && request.resource.data.submittedAt == request.time
+        && existsAfter(submissionDoc(code, uid))
+        && getAfter(submissionDoc(code, uid)).data.uid == uid
+        && getAfter(submissionDoc(code, uid)).data.submittedAt == request.time;
+      allow update, delete: if false;
+    }
+
+    // Deny every collection/path not explicitly allowed above.
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
-  function renderExamList(exams){if(!exams.length){$('examList').innerHTML='<div class="item muted">No exams yet. Create your first exam above.</div>';return;}$('examList').innerHTML=exams.map(e=>`<div class="item"><div class="between"><div><b>${esc(e.title)}</b><div class="muted">Code: <strong>${esc(e.code)}</strong> · ${Number(e.durationMinutes)} minutes · ${Number(e.questionCount)||0} questions</div></div><span class="pill">${esc(e.status||'draft')}${e.resultsPublished?' · results published':''}</span></div><div class="row" style="margin-top:10px">${e.status==='draft'?`<button class="btn small" data-edit="${esc(e.code)}">Edit PDF & Key</button>`:''}<button class="btn secondary small" data-report="${esc(e.code)}">View report</button><button class="btn secondary small" data-copy="${esc(e.code)}">Copy code</button></div></div>`).join('');$('examList').querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',async()=>{const e=exams.find(x=>x.code===b.dataset.edit);currentExamCode=e.code;currentExam=e;const qs=await getDocs(collection(db,'exams',e.code,'questions'));currentQuestionCount=qs.size;openBuilder();}));$('examList').querySelectorAll('[data-report]').forEach(b=>b.addEventListener('click',()=>loadReports(b.dataset.report)));$('examList').querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);alert('Exam code copied: '+b.dataset.copy);}catch{alert('Exam code: '+b.dataset.copy);}}));}
-  function sameAnswer(a,b){const aa=Array.isArray(a)?a.map(Number).sort():[Number(a)],bb=Array.isArray(b)?b.map(Number).sort():[Number(b)];return aa.length===bb.length&&aa.every((v,i)=>v===bb[i]);}
-  async function loadReports(code){selectedExamCode=code;try{$('reportRows').innerHTML='<tr><td colspan="10">Calculating…</td></tr>';const er=await getDoc(doc(db,'exams',code));if(!er.exists())throw new Error('Exam not found.');const exam=er.data();$('reportTitle').textContent=exam.title;$('reportCode').textContent=code;const [subSnap,qSnap,keySnap]=await Promise.all([getDocs(collection(db,'exams',code,'submissions')),getDocs(collection(db,'exams',code,'questions')),getDocs(collection(db,'exams',code,'answerKeys'))]);const keys={};keySnap.forEach(d=>keys[d.id]=d.data());const questions=qSnap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.questionNumber||0)-(b.questionNumber||0));const rows=[];for(const sdoc of subSnap.docs){const s=sdoc.data();let score=0,correctCount=0,wrongCount=0,unansweredCount=0,totalMarks=0;for(const q of questions){totalMarks+=Number(q.marks)||0;const ans=s.answers?.[q.id],key=keys[q.id]?.correctOptions??(keys[q.id]?.correctIndex!==undefined?[keys[q.id].correctIndex]:[]);if(ans===undefined||ans===null||(Array.isArray(ans)&&!ans.length)){unansweredCount++;}else if(sameAnswer(ans,key)){score+=Number(q.marks)||0;correctCount++;}else{score-=Number(q.negativeMarks)||0;wrongCount++;}}score=Math.max(0,score);rows.push({uid:sdoc.id,studentName:s.studentName||'Legacy candidate',rollNumber:s.rollNumber||'—',phone:s.studentPhone||'—',submittedAt:s.submittedAt?.toDate?.()||null,score,totalMarks,correctCount,wrongCount,unansweredCount,focusViolationCount:Number(s.focusViolationCount||0),submissionReason:s.submissionReason||'manual'});}rows.sort((a,b)=>b.score-a.score);let lastScore=null,lastRank=0;rows.forEach((r,i)=>{if(lastScore===null||r.score!==lastScore)lastRank=i+1;r.rank=lastRank;lastScore=r.score;});reportRowsCache=rows;renderReportRows(rows);$('resultsPublishState').textContent=exam.resultsPublished?'Published':'Not published';$('publishResultsBtn').disabled=!!exam.resultsPublished;$('reportSummary').textContent=`${rows.length} student submission(s) · Top score: ${rows.length?rows[0].score.toFixed(2)+' / '+rows[0].totalMarks.toFixed(2):'—'} · ${exam.resultsPublished?'Results already published.':'Scores calculated for the teacher only. Students cannot see them yet.'}`;msg('reportMsg','');show('reportsView');}catch(e){msg('reportMsg',errorText(e),'notice error');show('reportsView');}}
-  function renderReportRows(rows){$('reportRows').innerHTML=rows.length?rows.map(x=>`<tr><td>${x.rank}</td><td><b>${esc(x.studentName)}</b></td><td>${esc(x.rollNumber)}</td><td>${esc(x.phone)}</td><td>${esc(x.submittedAt?x.submittedAt.toLocaleString():'—')}</td><td><b>${x.score.toFixed(2)} / ${x.totalMarks.toFixed(2)}</b></td><td>${x.correctCount}</td><td>${x.wrongCount}</td><td>${x.unansweredCount}</td><td>${x.focusViolationCount} · ${esc(x.submissionReason)}</td></tr>`).join(''):'<tr><td colspan="10" class="muted">No submitted attempts yet.</td></tr>';}
-  $('refreshReports').addEventListener('click',()=>loadReports(selectedExamCode));
-  $('publishResultsBtn').addEventListener('click',async()=>{if(!selectedExamCode||!reportRowsCache.length){msg('reportMsg','There are no submissions to publish.','notice error');return;}if(!confirm('Publish the calculated results to all students now?'))return;const btn=$('publishResultsBtn');busy(btn,true,'Publishing results…');try{const code=selectedExamCode;const examSnap=await getDoc(doc(db,'exams',code));if(!examSnap.exists())throw new Error('Exam not found.');const ownerUid=auth.currentUser.uid;const batchSize=10;for(let i=0;i<reportRowsCache.length;i+=batchSize){const batch=writeBatch(db);for(const r of reportRowsCache.slice(i,i+batchSize)){const result={uid:r.uid,score:r.score,totalMarks:r.totalMarks,correctCount:r.correctCount,wrongCount:r.wrongCount,unansweredCount:r.unansweredCount,rank:r.rank,processedAt:serverTimestamp()};batch.set(doc(db,'exams',code,'results',r.uid),result);}await batch.commit();}await updateDoc(doc(db,'exams',code),{resultsPublished:true,resultsPublishedAt:serverTimestamp()});$('resultsPublishState').textContent='Published';$('publishResultsBtn').disabled=true;msg('reportMsg','Results published. Students can now refresh My Exam History to see their scores.','notice good');}catch(e){msg('reportMsg',errorText(e),'notice error');}finally{busy(btn,false);}});
-
-  // Student exam flow
-  // Student exam flow. A create-once attempt document anchors the deadline to Firestore server time.
-  $('joinBtn').addEventListener('click',startStudentExam);
-  $('joinCode').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();startStudentExam();}});
-  async function startStudentExam(){
-    if(joinBusy)return;
-    if(!auth?.currentUser||!studentProfile){msg('joinMsg','Please sign in with your Student account first.','notice error');return;}
-    const code=$('joinCode').value.trim().toUpperCase();
-    if(!/^VID[A-F0-9]{10}$/.test(code)){msg('joinMsg','Enter a valid Vidhya AI exam code.','notice error');return;}
-    joinBusy=true;
-    const btn=$('joinBtn');busy(btn,true,'Checking exam…');
-    try{
-      const er=await getDoc(doc(db,'exams',code));
-      if(!er.exists()||er.data().status!=='published')throw new Error('Published exam not found. Check the exam code.');
-      const exam=er.data(),uid=auth.currentUser.uid;
-      const sub=await getDoc(doc(db,'exams',code,'submissions',uid));
-      if(sub.exists()){
-        if(exam.resultsPublished){const result=await getDoc(doc(db,'exams',code,'results',uid));if(result.exists()){showResult(result.data(),exam.title);return;}}
-        $('resultTitle').textContent=exam.title;$('resultScore').textContent='Pending';
-        $('resultMeta').textContent='Your answers are already submitted. Your teacher has not published the result yet.';show('resultView');return;
-      }
-      const [qSnap,pSnap]=await Promise.all([
-        getDocs(collection(db,'exams',code,'questions')),
-        getDoc(doc(db,'exams',code,'paper','document'))
-      ]);
-      const questions=qSnap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.questionNumber||0)-(b.questionNumber||0));
-      if(!questions.length||questions.length!==Number(exam.questionCount))throw new Error('This exam has incomplete question data. Contact your teacher.');
-      const paper=pSnap.exists()?pSnap.data():null;
-      if(!paper)throw new Error('The question paper is unavailable. Contact your teacher.');
-
-      const attemptRef=doc(db,'exams',code,'attempts',uid);
-      let attemptSnap=await getDoc(attemptRef);
-      if(!attemptSnap.exists()){
-        try{
-          await setDoc(attemptRef,{uid,examCode:code,startedAt:serverTimestamp()});
-        }catch(createError){
-          // Another open tab/device may have created the one allowed attempt first.
-          const raced=await getDoc(attemptRef);
-          if(!raced.exists())throw createError;
-        }
-        attemptSnap=await getDoc(attemptRef);
-      }
-      if(!attemptSnap.exists())throw new Error('Could not confirm the server exam start time. Please retry.');
-      const startedAt=attemptSnap.data().startedAt;
-      if(!startedAt||typeof startedAt.toMillis!=='function')throw new Error('The server start time is invalid. Please contact your teacher.');
-
-      currentExamCode=code;
-      currentDeadline=startedAt.toMillis()+Number(exam.durationMinutes)*60000;
-      focusViolationCount=Math.min(10,Math.max(0,Number(localStorage.getItem('vidhyaFocusFlags_'+code)||0)));
-      focusLostAt=0;
-      currentExam={...exam,questions,paper};
-      localStorage.setItem('vidhyaActiveExamCode',code);
-      localStorage.removeItem('vidhyaDeadline_'+code); // old client-only timer is no longer authoritative
-      let serverSavedAnswers={};
-      try{
-        const draftSnap=await getDoc(doc(db,'exams',code,'answerDrafts',uid));
-        if(draftSnap.exists()&&draftSnap.data().answers&&typeof draftSnap.data().answers==='object')serverSavedAnswers=draftSnap.data().answers;
-      }catch(draftError){console.warn('Could not load Firestore answer draft; using this browser backup if available.',draftError);}
-      msg('antiCheatMsg','Focus monitoring is informational only. Leaving this tab/app for 5+ seconds records a flag; it does not auto-submit. A server timestamp controls the submission deadline.','notice warn');
-      renderStudentExam({title:exam.title,durationMinutes:exam.durationMinutes,questions,paper,examMode:exam.examMode||'legacy'},serverSavedAnswers);
-      show('examView');startTimer();
-    }catch(e){msg('joinMsg',errorText(e),'notice error');}
-    finally{joinBusy=false;busy(btn,false);}
-  }
-  function renderStudentExam(r,serverSavedAnswers={}){$('studentExamTitle').textContent=r.title;$('studentExamMeta').textContent=`${r.questions.length} questions · ${r.durationMinutes} minutes · ${studentProfile.name} (${studentProfile.rollNumber})`;const pdfMode=r.examMode==='pdf'||!!r.paper;if(pdfMode){if(r.paper?.dataUrl)$('paperContainer').innerHTML=`<iframe class="pdf-frame" title="Question paper PDF" src="${r.paper.dataUrl}"></iframe>`;else if(r.paper?.url)$('paperContainer').innerHTML=`<iframe class="pdf-frame" title="Question paper PDF" src="${esc(r.paper.url)}"></iframe><div class="muted">If the PDF does not display here, open this public PDF link in a new browser tab.</div><a href="${esc(r.paper.url)}" target="_blank" rel="noopener" style="color:#9fc0ff">Open PDF in new tab</a>`;else $('paperContainer').innerHTML='<div class="notice error">The question paper PDF is unavailable. Contact your teacher.</div>';}else $('paperContainer').innerHTML='';
-    $('studentQuestions').innerHTML=r.questions.map((q,i)=>`<article class="qcard" data-qid="${esc(q.id)}"><h4>${pdfMode?'Question '+(q.questionNumber||i+1):`${i+1}. ${esc(q.question||'Question')}`}</h4><div class="muted">${pdfMode?'Select one or more options':'Select one option'} · ${Number(q.marks)} mark(s) · ${Number(q.negativeMarks)} negative</div>${q.options.map((o,j)=>`<label class="option"><input type="${pdfMode?'checkbox':'radio'}" ${pdfMode?'':'name="legacy-'+esc(q.id)+'"'} data-answer="${j}"><span><b>${'ABCD'[j]}.</b> ${pdfMode?'':esc(o)}</span></label>`).join('')}</article>`).join('');$('studentQuestions').querySelectorAll('input').forEach(i=>i.addEventListener('change',updateAnswered));let saved={};if(Date.now()<=currentDeadline+90000){try{const parsed=JSON.parse(localStorage.getItem('vidhyaAnswers_'+currentExamCode)||'{}');if(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))saved=parsed;}catch{localStorage.removeItem('vidhyaAnswers_'+currentExamCode);}}if(serverSavedAnswers&&typeof serverSavedAnswers==='object')saved={...saved,...serverSavedAnswers};for(const [qid,vals] of Object.entries(saved)){const card=$('studentQuestions').querySelector(`[data-qid="${CSS.escape(qid)}"]`);if(card)for(const val of (Array.isArray(vals)?vals:[vals])){const input=card.querySelector(`[data-answer="${Number(val)}"]`);if(input)input.checked=true;}}updateAnswered(false);$('answerSaveStatus').textContent=Object.keys(serverSavedAnswers||{}).length?'Restored from Firestore':'Ready to save to Firestore';msg('submitMsg','');}
-  function readAnswers(){const answers={};$('studentQuestions').querySelectorAll('.qcard').forEach(card=>{const vals=[...card.querySelectorAll('input:checked')].map(x=>Number(x.dataset.answer)).sort();if(vals.length)answers[card.dataset.qid]=vals;});return answers;}
-  function updateAnswered(scheduleSave=true){const saved=readAnswers();if(currentExamCode)localStorage.setItem('vidhyaAnswers_'+currentExamCode,JSON.stringify(saved));const total=$('studentQuestions').querySelectorAll('.qcard').length,answered=Object.keys(saved).length;$('answeredCount').textContent=`${answered} of ${total} answered`;if(scheduleSave)scheduleAnswerSave(saved);}
-  function scheduleAnswerSave(answers){if(!currentExamCode||!auth?.currentUser||submitBusy)return;clearTimeout(answerSaveTimer);$('answerSaveStatus').textContent='Saving to Firestore…';answerSaveTimer=setTimeout(()=>{saveAnswersToFirestore(answers).catch(e=>{console.warn('Answer autosave failed:',e);$('answerSaveStatus').textContent='Not synced — browser backup kept';});},450);}
-  function saveAnswersToFirestore(answers){const uid=auth.currentUser.uid,ref=doc(db,'exams',currentExamCode,'answerDrafts',uid);answerSaveChain=answerSaveChain.catch(()=>{}).then(()=>setDoc(ref,{uid,answers,updatedAt:serverTimestamp()}));return answerSaveChain.then(()=>{$('answerSaveStatus').textContent='Saved to Firestore';});}
-  async function flushAnswerSave(answers){clearTimeout(answerSaveTimer);answerSaveTimer=null;try{await saveAnswersToFirestore(answers);return true;}catch(e){console.warn('Final answer-draft sync failed; final submission will still carry the current answers.',e);$('answerSaveStatus').textContent='Sync pending — submitting current answers';return false;}}
-  function startTimer(){clearInterval(timerHandle);const tick=()=>{const left=Math.max(0,currentDeadline-Date.now()),s=Math.ceil(left/1000),m=Math.floor(s/60),ss=s%60;$('timer').textContent=String(m).padStart(2,'0')+':'+String(ss).padStart(2,'0');if(left<=0){clearInterval(timerHandle);submitExam(true,'timer');}};tick();timerHandle=setInterval(tick,1000);}
-  function clearSubmittedLocalState(){
-    localStorage.removeItem('vidhyaActiveExamCode');
-    localStorage.removeItem('vidhyaDeadline_'+currentExamCode);
-    localStorage.removeItem('vidhyaAnswers_'+currentExamCode);
-    localStorage.removeItem('vidhyaFocusFlags_'+currentExamCode);
-  }
-  function showSubmissionPending(){
-    $('resultTitle').textContent=currentExam?.title||'Exam submitted';
-    $('resultScore').textContent='Pending';
-    $('resultMeta').textContent='Your submission is saved. Your teacher must publish the results before your score appears.';
-    show('resultView');
-  }
-  $('submitExamBtn').addEventListener('click',()=>submitExam(false,'manual'));
-  async function submitExam(auto,reason='manual'){
-    if(submitBusy||!auth?.currentUser||!currentExamCode||!currentExam)return;
-    if(!auto&&!confirm('Submit your answers now? You cannot take this exam again using the same student account.'))return;
-    submitBusy=true;focusLostAt=0;clearInterval(timerHandle);
-    const btn=$('submitExamBtn');busy(btn,true,'Submitting…');
-    const uid=auth.currentUser.uid,submissionRef=doc(db,'exams',currentExamCode,'submissions',uid);
-    try{
-      const answers=readAnswers();
-      await flushAnswerSave(answers);
-      const batch=writeBatch(db);
-      batch.set(submissionRef,{uid,answers,studentName:studentProfile.name,rollNumber:studentProfile.rollNumber,studentPhone:studentProfile.phone,autoSubmitted:!!auto,focusViolationCount:Number(focusViolationCount||0),submissionReason:reason==='timer'?'timer':'manual',submittedAt:serverTimestamp()});
-      batch.set(doc(db,'studentHistory',uid,'attempts',currentExamCode),{uid,examCode:currentExamCode,examTitle:currentExam.title,resultsPublished:false,submittedAt:serverTimestamp()});
-      await batch.commit();
-      clearSubmittedLocalState();showSubmissionPending();
-    }catch(e){
-      // A commit can reach Firestore even when the response is lost. Check before asking the student to retry.
-      let alreadySaved=false;
-      try{const confirmation=await getDoc(submissionRef);alreadySaved=confirmation.exists();}catch{}
-      if(alreadySaved){clearSubmittedLocalState();showSubmissionPending();}
-      else{
-        const detail=e?.code==='permission-denied'?'Firestore Rules rejected the submission. The attempt may be outside the allowed server deadline, or the account may not be eligible to submit.':' '+errorText(e);
-        msg('submitMsg',detail+' Your answers remain saved on this browser. Contact your teacher if the server keeps rejecting the submission.','notice error');
-        if(currentDeadline>Date.now())startTimer();
-      }
-    }finally{submitBusy=false;busy(btn,false);}
-  }
-  // Best-effort focus telemetry only. Focus loss never submits an exam.
-  function examPageActive(){return !!currentExamCode&&!$('examView').classList.contains('hidden')&&!submitBusy;}
-  function beginFocusLoss(source){if(!examPageActive()||focusLostAt)return;focusLostAt=Date.now();focusLossSource=source;}
-  function finishFocusLoss(){
-    if(!focusLostAt||!examPageActive())return;
-    const awayMs=Date.now()-focusLostAt;focusLostAt=0;
-    if(awayMs>=FOCUS_GRACE_MS){
-      focusViolationCount=Math.min(10,focusViolationCount+1);
-      localStorage.setItem('vidhyaFocusFlags_'+currentExamCode,String(focusViolationCount));
-      msg('antiCheatMsg',`Focus interruption recorded (${Math.ceil(awayMs/1000)} seconds). This is informational only; your exam has not been submitted.`,'notice warn');
-    }else{
-      msg('antiCheatMsg','Brief focus interruption recorded. Continue your exam.','notice warn');
-    }
-  }
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')beginFocusLoss('page-hidden');else finishFocusLoss();});
-  window.addEventListener('blur',()=>beginFocusLoss('window-blur'));
-  window.addEventListener('focus',()=>{if(document.visibilityState==='visible')finishFocusLoss();});
-  window.addEventListener('pagehide',()=>beginFocusLoss('pagehide'));
-  window.addEventListener('pageshow',()=>{if(document.visibilityState==='visible')finishFocusLoss();});
-
-  function showResult(r,title){clearInterval(timerHandle);$('resultTitle').textContent=title||'Exam result';$('resultScore').textContent=`${Number(r.score).toFixed(2)} / ${Number(r.totalMarks).toFixed(2)}`;$('resultMeta').textContent=`Correct: ${r.correctCount} · Wrong: ${r.wrongCount} · Unanswered: ${r.unansweredCount} · Rank: ${r.rank||'—'}`;show('resultView');}
-  $('resultHomeBtn').addEventListener('click',loadStudentDashboard);
-  document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>{clearInterval(timerHandle);show('homeView');}));
-
-  if(auth){onAuthStateChanged(auth,async user=>{if(!user)return;try{const email=user.email||'';if(email.startsWith('s')&&email.endsWith('@students.vidhya.invalid')){const profile=await getDoc(doc(db,'students',user.uid));if(profile.exists()){studentProfile=profile.data();await loadStudentDashboard();}}else if(email.startsWith('p')&&email.endsWith('@creators.vidhya.invalid')){await loadCreatorDashboard();}}catch(e){console.warn('Could not restore signed-in session:',e);}});}
-</script>
-</body>
-</html>
+}
