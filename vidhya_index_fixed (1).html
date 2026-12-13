@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101828">
+  <meta name="description" content="Vidhya AI Online Exam Platform - Firebase Spark edition">
+  <title>Vidhya AI Exam | Online Examinations</title>
+  <style>
+    :root{--bg:#0b1220;--panel:#111c2f;--panel2:#17243a;--line:#263650;--text:#edf3ff;--muted:#9aabc4;--blue:#5b8cff;--cyan:#54d2c4;--red:#ff7373;--green:#4ed5a1;--gold:#ffc86b;--radius:18px}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#18345a 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+    button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{width:min(1100px,100% - 28px);margin:auto;padding:24px 0 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:11px}.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:#071325;font-weight:900;font-size:21px}.brand h1{font-size:18px;line-height:1.15;margin:0}.brand small{color:var(--muted);font-size:12px}.status{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px}.dot{width:8px;height:8px;border-radius:50%;background:var(--gold)}.dot.ok{background:var(--green)}
+    .hero{padding:34px 28px;background:linear-gradient(120deg,rgba(50,92,160,.45),rgba(38,132,139,.18)),var(--panel);border:1px solid var(--line);border-radius:24px;margin-bottom:18px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}.hero h2{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0}.hero p{color:var(--muted);max-width:650px;margin:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent),var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;min-width:0}.card h3{margin:0 0 8px;font-size:19px}.card p{margin:0 0 15px;color:var(--muted)}.icon{font-size:27px;margin-bottom:10px}.btn{border:0;border-radius:12px;background:linear-gradient(120deg,var(--blue),#4774db);color:white;padding:12px 17px;font-weight:750;box-shadow:0 8px 22px rgba(44,94,190,.15)}.btn:hover{filter:brightness(1.08)}.btn.secondary{background:#243651;color:var(--text);box-shadow:none;border:1px solid #314866}.btn.success{background:linear-gradient(120deg,#1b9c83,#32b98e)}.btn.danger{background:#702f3d}.btn.small{padding:8px 11px;font-size:13px}.btn.full{width:100%}.btn:disabled{opacity:.5;cursor:not-allowed}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{display:flex;align-items:center;justify-content:space-between;gap:12px}.field{display:grid;gap:6px;margin:12px 0}.field label{color:#c9d7eb;font-size:13px;font-weight:650}.field input,.field textarea,.field select{width:100%;border:1px solid #344963;background:#0c1728;color:var(--text);border-radius:11px;padding:12px 13px;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #5b8cff22}.field textarea{min-height:82px;resize:vertical}.field small,.muted{color:var(--muted);font-size:12px}.hidden{display:none!important}.notice{padding:12px 14px;border-radius:12px;background:#1c2d46;border:1px solid #314967;color:#cfe0ff;font-size:13px;margin:12px 0}.notice.warn{background:#3a2a1b;border-color:#79552c;color:#ffe0a8}.notice.error{background:#3e202b;border-color:#733b4a;color:#ffd4dc}.notice.good{background:#15362f;border-color:#286c5b;color:#b9ffea}.section{margin-top:18px}.section h3{margin:0 0 12px}.divider{height:1px;background:var(--line);margin:18px 0}.list{display:grid;gap:10px}.item{border:1px solid var(--line);background:#0d192b;border-radius:13px;padding:13px}.pill{border:1px solid #3c526e;border-radius:999px;padding:3px 9px;font-size:11px;color:#c3d5ef}.qcard{border:1px solid var(--line);background:#101d30;border-radius:15px;padding:16px;margin:13px 0}.qcard h4{margin:0 0 12px;font-size:16px}.option{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid #30425c;border-radius:11px;margin:8px 0;background:#0d192b}.option input{margin-top:4px;accent-color:var(--blue)}.option span{overflow-wrap:anywhere}.timer{font-variant-numeric:tabular-nums;font-size:22px;font-weight:850;color:var(--gold);padding:6px 11px;border:1px solid #775c2d;border-radius:11px;background:#32291a}.result{text-align:center;padding:28px}.score{font-size:54px;font-weight:900;letter-spacing:-2px;color:var(--green)}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line);vertical-align:top}th{color:#b8c9e0;background:#15243a}.footer{text-align:center;color:#70839f;font-size:12px;margin-top:24px}.loader{display:inline-block;width:15px;height:15px;border:2px solid #ffffff50;border-top-color:white;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-3px;margin-right:7px}@keyframes spin{to{transform:rotate(360deg)}}.pdf-frame{width:100%;height:min(70vh,760px);border:1px solid var(--line);border-radius:12px;background:#fff}
+    .paper-shell{background:#0b1525;border:1px solid var(--line);border-radius:16px;padding:12px;overflow:hidden}
+    .creator-paper-preview{margin:14px 0 18px}
+    .paper-topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 12px;color:#dce8fb}
+    .paper-topbar a{color:#a9c7ff;text-decoration:underline;font-size:13px}
+    .paper-page{background:#fff;border:1px solid #cbd5e1;border-radius:4px;margin:0 auto 16px;max-width:100%;overflow:hidden;box-shadow:0 5px 18px #0003;text-align:center}
+    .paper-page-label{background:#e9eef6;color:#26364c;font:600 12px/1.3 system-ui,Arial,sans-serif;padding:7px 10px}
+    .paper-canvas{display:block;max-width:100%;height:auto;margin:0 auto;background:#fff}.paper-canvas-wrap{position:relative;display:inline-block;max-width:100%;vertical-align:top}.crop-overlay{position:absolute;inset:0;touch-action:none;pointer-events:none}.crop-overlay.crop-active{pointer-events:auto;cursor:crosshair}.crop-selection{position:absolute;border:2px dashed #ff7a18;background:#ffb45433;pointer-events:none}.crop-box{position:absolute;border:2px solid #168a65;background:#168a6530;color:#082b20;font:800 12px/1 system-ui;padding:3px;pointer-events:none}.question-crop-holder{background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:6px;margin:8px 0 14px;min-height:42px}.question-crop-canvas{display:block;width:100%;height:auto;max-height:75vh;object-fit:contain}.crop-missing{padding:12px;color:#ffd4dc;background:#3e202b;border-radius:9px}.answer-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0 4px}.answer-choice{position:relative;display:block;cursor:pointer;margin:0}.answer-choice input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.answer-choice span{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid #405675;border-radius:11px;background:#17283f;color:#edf3ff;font-weight:850;font-size:16px}.answer-choice.selected span,.answer-choice input:checked+span{background:#164d48;border-color:#45c7a3;color:#c9fff0}.keyrow{grid-template-columns:minmax(90px,1fr) minmax(150px,1.6fr) 90px 90px auto}.keycrop-status{font-size:11px;color:var(--muted);min-width:74px}.keyrow .crop-pick{white-space:nowrap}.crop-guide{padding:12px 14px;border:1px solid #55739c;background:#132844;border-radius:12px;color:#d7e8ff;margin:12px 0;font-size:13px}.crop-guide strong{color:#fff}
+    .answer-instructions{padding:13px 15px;border:1px solid #3a5577;background:#12243c;border-radius:13px;color:#dbe8fb;margin:16px 0}
+    .answer-instructions strong{color:#fff}
+    .answer-qtitle{font-weight:800;font-size:16px;margin-bottom:8px}
+    .paper-loading{padding:18px;border:1px solid var(--line);border-radius:12px;color:var(--muted);text-align:center}
+    .paper-error{padding:14px;border:1px solid #733b4a;border-radius:12px;background:#3e202b;color:#ffd4dc;margin:10px 0}
+    .paper-error a{color:#c7dcff;text-decoration:underline}.keyrow{display:grid;grid-template-columns:minmax(90px,1fr) minmax(150px,1.6fr) 100px 100px;gap:10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#0d192b}.checks{display:flex;gap:12px;flex-wrap:wrap}.checks label{display:flex;gap:4px;align-items:center;font-size:13px}.checks input{accent-color:var(--blue)}.history-score{color:var(--green);font-weight:800}
+    @media(max-width:700px){.wrap{width:calc(100% - 20px);padding-top:16px}.grid{grid-template-columns:1fr}.hero{padding:25px 19px}.card{padding:18px}.top{margin-bottom:18px}.score{font-size:46px}.keyrow{grid-template-columns:1fr 1fr}.keyrow .crop-pick{grid-column:1/-1}.keycrop-status{grid-column:1/-1}.answer-choices{gap:7px}.answer-choice span{min-height:44px}.pdf-frame{height:60vh}}
+
+    /* Vidhya AI visual refresh: vivid academic palette with a restrained animated glow. */
+    :root{--bg:#080d1c;--panel:#111b33;--panel2:#172744;--line:#35466d;--blue:#7c83ff;--cyan:#45e0d0;--pink:#ff72b6;--gold:#ffd36e;--green:#50e0ae}
+    body{background:radial-gradient(ellipse at 8% 0%,rgba(104,84,255,.23),transparent 34%),radial-gradient(ellipse at 92% 12%,rgba(30,210,202,.16),transparent 30%),linear-gradient(145deg,#080d1c,#0b1730 52%,#11112a);}
+    .top{padding:12px 16px;border:1px solid rgba(135,157,255,.22);border-radius:20px;background:rgba(13,22,43,.78);backdrop-filter:blur(14px);box-shadow:0 12px 35px #02061755}
+    .logo{width:52px;height:52px;border-radius:17px;background:linear-gradient(135deg,#756bff,#28cfc9 58%,#ffb86b);box-shadow:0 0 0 4px #8c8aff20,0 8px 24px #5b65ff55;color:#fff;overflow:hidden}
+    .logo svg{width:42px;height:42px;filter:drop-shadow(0 2px 5px #14204a)}
+    .brand h1{letter-spacing:.8px;background:linear-gradient(90deg,#fff,#b9f5ff 55%,#ffe1a6);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .brand small{letter-spacing:.25px}
+    .hero{position:relative;overflow:hidden;border:1px solid #7786ff66;background:radial-gradient(circle at 88% 12%,#39d9ce2a,transparent 28%),linear-gradient(115deg,#392d78aa,#145a6c88 58%,#172a4a),var(--panel);box-shadow:0 18px 48px #02061766}
+    .hero:after{content:"✦";position:absolute;right:7%;top:8%;font-size:clamp(54px,10vw,108px);line-height:1;color:#ffffff12;text-shadow:0 0 34px #6ce9ff66;pointer-events:none}
+    .eyebrow{color:#73f0df}
+    .card{border-color:#6377a044;background:linear-gradient(155deg,#ffffff09,transparent 48%),linear-gradient(145deg,#172440,#101a30);box-shadow:0 12px 32px #02061755;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+    .card:hover{transform:translateY(-2px);border-color:#7d8fff88;box-shadow:0 18px 38px #02061777}
+    .btn{background:linear-gradient(110deg,#756cff,#4d8dff 52%,#20bfc0);box-shadow:0 8px 24px #4c6bff38}
+    .btn.secondary{background:linear-gradient(120deg,#25385d,#263d50);border-color:#526b94}
+    .notice{background:linear-gradient(110deg,#20365a,#173b4a);border-color:#4a7798}
+    .qcard{position:relative;isolation:isolate;overflow:hidden;border:1px solid transparent;border-radius:21px;padding:18px;margin:20px 0;background:linear-gradient(155deg,#14213b,#101a31) padding-box,conic-gradient(from var(--spin-angle,0deg),#5b6bff,#36e4d2,#ffd36e,#ff70b5,#5b6bff) border-box;box-shadow:0 14px 34px #02061777,0 0 24px #657bff16;animation:vidhya-border-turn 9s linear infinite}
+    .qcard:before{content:"";position:absolute;inset:1px;border-radius:20px;background:radial-gradient(ellipse at 0 0,#637bff16,transparent 48%),radial-gradient(ellipse at 100% 100%,#25d7c014,transparent 45%);z-index:-1;pointer-events:none}
+    .answer-qtitle{display:flex;align-items:center;gap:10px;font-size:17px;letter-spacing:.2px;margin:0 0 13px;color:#fff}
+    .answer-qtitle:before{content:"✦";display:grid;place-items:center;width:29px;height:29px;border-radius:10px;background:linear-gradient(135deg,#796cff,#28cfc9);color:#fff;font-size:15px;box-shadow:0 4px 13px #4d7bff55}
+    .question-crop-holder{position:relative;border:1px solid #9aa9d4;border-radius:15px;padding:8px;margin:8px 0 14px;background:linear-gradient(135deg,#fff,#f2f6ff);box-shadow:inset 0 0 0 3px #dfe8ff,0 7px 20px #02061740;overflow:hidden}
+    .question-crop-canvas{border-radius:8px;max-height:78vh}
+    .qcard>.muted{color:#b9c8e8;margin:10px 2px 7px}
+    .answer-choices{gap:10px;margin:13px 0 2px}
+    .answer-choice span{position:relative;min-height:51px;border-radius:14px;border:1px solid #536b99;background:linear-gradient(145deg,#24385b,#182843);box-shadow:inset 0 1px #ffffff12,0 5px 13px #02061738;transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease}
+    .answer-choice:hover span{transform:translateY(-2px);border-color:#7bafff;box-shadow:0 7px 18px #567dff38}
+    .answer-choice.selected span,.answer-choice input:checked+span{background:linear-gradient(115deg,#167d79,#2466a6);border-color:#62f1d0;color:#fff;box-shadow:0 0 0 2px #55e4ce2c,0 0 20px #36dfc544}
+    .answer-choice.selected span:after,.answer-choice input:checked+span:after{content:"✓";position:absolute;right:9px;top:50%;transform:translateY(-50%);font-size:13px;color:#baffec}
+    .answer-instructions{border:1px solid #617dce;background:linear-gradient(110deg,#272d68,#174d5c);box-shadow:0 8px 22px #02061744}
+    .paper-shell{border-color:#566d9c;background:linear-gradient(145deg,#142541,#101a30);box-shadow:0 12px 30px #02061755}
+    .paper-topbar strong{color:#c9f9f1}
+    .qcard.question-hidden{display:none!important}
+    .question-navigation{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 20px;padding:13px;border:1px solid #647dce;border-radius:17px;background:linear-gradient(110deg,#1d2d58,#154452);box-shadow:0 10px 28px #02061766}
+    .question-step-label{color:#dceaff;font-size:13px;font-weight:800;text-align:center;flex:1}
+    .next-question-btn{min-width:155px;padding:14px 19px;font-size:15px;font-weight:900;letter-spacing:.2px;background:linear-gradient(105deg,#ffb84d,#ff7b68 48%,#a56bff)!important;box-shadow:0 0 0 2px #ffd48c33,0 8px 24px #ff9c4b44,0 0 20px #a56bff33!important;animation:nextGlow 2.2s ease-in-out infinite}
+    .next-question-btn:hover{filter:brightness(1.12);transform:translateY(-2px)}
+    @keyframes nextGlow{50%{box-shadow:0 0 0 3px #ffd48c55,0 10px 30px #ff9c4b66,0 0 26px #a56bff55}}
+    @media(max-width:520px){.question-navigation{gap:7px;padding:10px}.question-navigation .btn{padding:11px 10px;font-size:12px;min-width:0}.question-step-label{font-size:11px}}
+    @property --spin-angle{syntax:"<angle>";initial-value:0deg;inherits:false}
+    @keyframes vidhya-border-turn{to{--spin-angle:360deg}}
+    @media(prefers-reduced-motion:reduce){.qcard{animation:none}.card,.answer-choice span{transition:none}}
+    @media(max-width:700px){.top{padding:10px 12px}.logo{width:46px;height:46px}.logo svg{width:37px;height:37px}.qcard{padding:14px;border-radius:18px}.answer-choices{gap:7px}.answer-choice span{min-height:47px}}
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><div class="brand"><div class="logo" aria-label="Vidhya AI symbol"><svg viewBox="0 0 64 64" role="img" aria-hidden="true"><defs><linearGradient id="vidhyaMark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff7c2"/><stop offset=".48" stop-color="#ffffff"/><stop offset="1" stop-color="#c9f7ff"/></linearGradient></defs><path d="M10 17.5c8-3.8 15.4-2.7 22 2.8 6.6-5.5 14-6.6 22-2.8v28c-8-3.8-15.4-2.7-22 2.8-6.6-5.5-14-6.6-22-2.8z" fill="none" stroke="url(#vidhyaMark)" stroke-width="3.4" stroke-linejoin="round"/><path d="M32 20v28M17 25c4.2-1 8.1-.1 11.5 2.2M47 25c-4.2-1-8.1-.1-11.5 2.2" fill="none" stroke="url(#vidhyaMark)" stroke-width="2.6" stroke-linecap="round"/><path d="M47 7l2.2 5.4L55 15l-5.8 2.2L47 23l-2.2-5.8L39 15l5.8-2.6z" fill="#fff4a8"/><circle cx="12" cy="11" r="2" fill="#fff"/><circle cx="54" cy="43" r="2" fill="#b9f5ff"/></svg></div><div><h1>VIDHYA AI EXAM</h1><small>Online Examination Platform</small></div></div><div class="status"><span id="statusDot" class="dot"></span><span id="statusText">Connecting to Firebase…</span></div></header>
+  <main>
+    <section id="homeView">
+      <div class="hero"><div class="eyebrow">Learn · Test · Grow</div><h2>One platform.<br>Better learning.</h2><p>PDF-based online examinations, student accounts, teacher-controlled results, and basic browser anti-cheat monitoring.</p></div>
+      <div class="grid">
+        <article class="card"><div class="icon">🎓</div><h3>Student Portal</h3><p>Create a student account once, sign in with your mobile number and password, and view your exam history.</p><button id="studentBtn" class="btn full">Student Login / Register</button><div class="notice">Student identity: name, roll number and mobile number. SMS OTP is not used in this Spark version.</div></article>
+        <article class="card"><div class="icon">🧑‍🏫</div><h3>Creator Portal</h3><p>Create PDF-based exams, set one or multiple correct options, review student reports, and publish results.</p><button id="creatorBtn" class="btn secondary full">Creator Login / Register</button><div class="notice">Creator sign-in uses mobile number + password. Each Creator can manage only their own exams.</div></article>
+      </div>
+    </section>
+
+    <section id="authView" class="hidden"><div class="card" style="max-width:520px;margin:auto"><div class="between"><h3 id="authTitle">Creator Login</h3><button class="btn secondary small" data-home>Home</button></div><div class="notice warn">No SMS OTP is sent. Use a mobile number you control. Each Creator can manage only their own exams.</div><div class="field"><label for="creatorPhone">Indian mobile number</label><input id="creatorPhone" inputmode="tel" maxlength="16" placeholder="10-digit mobile number" autocomplete="tel"></div><div class="field"><label for="creatorPassword">Password</label><input id="creatorPassword" type="password" minlength="6" placeholder="At least 6 characters" autocomplete="current-password"></div><button id="authSubmit" class="btn full">Login</button><div class="notice" style="margin-top:18px;text-align:center"><strong id="authSwitchText">New creator? Create your account first.</strong><button id="authSwitch" class="btn secondary full" style="margin-top:12px;min-height:52px;font-size:17px">CREATE NEW CREATOR ACCOUNT</button></div><div id="authMsg" aria-live="polite"></div></div></section>
+
+    <section id="studentAuthView" class="hidden"><div class="card" style="max-width:560px;margin:auto"><div class="between"><h3 id="studentAuthTitle">Student Login</h3><button class="btn secondary small" data-home>Home</button></div><div id="studentRegisterFields" class="hidden"><div class="field"><label for="studentName">Student full name</label><input id="studentName" maxlength="80" autocomplete="name" placeholder="Enter full name"></div><div class="field"><label for="studentRoll">Roll number</label><input id="studentRoll" maxlength="30" placeholder="Enter roll number"></div></div><div class="field"><label for="studentPhone">Mobile number</label><input id="studentPhone" inputmode="tel" maxlength="16" placeholder="10-digit Indian mobile number" autocomplete="tel"></div><div class="field"><label for="studentPassword">Password</label><input id="studentPassword" type="password" minlength="6" placeholder="At least 6 characters" autocomplete="current-password"></div><button id="studentAuthSubmit" class="btn full">Login</button><div class="notice" style="margin-top:18px;text-align:center"><strong id="studentAuthSwitchText">New student? Create your account first.</strong><button id="studentAuthSwitch" class="btn secondary full" style="margin-top:12px">CREATE STUDENT ACCOUNT</button></div><div id="studentAuthMsg" aria-live="polite"></div></div></section>
+
+    <section id="creatorView" class="hidden"><div class="between"><div><div class="eyebrow">Creator workspace</div><h2 style="margin:3px 0 0">Your exams</h2></div><button id="creatorLogout" class="btn secondary small">Sign out</button></div><div class="grid section"><div class="card"><h3>Create a new PDF exam</h3><div class="field"><label for="examTitle">Exam title</label><input id="examTitle" maxlength="90" placeholder="e.g. Intermediate Physics - Unit Test"></div><div class="field"><label for="examDuration">Duration (minutes)</label><input id="examDuration" type="number" min="1" max="300" value="60"></div><button id="createExamBtn" class="btn full">Create Exam</button><div id="createMsg" aria-live="polite"></div></div><div class="card"><h3>Exam workflow</h3><p>1. Create a draft exam.<br>2. Upload the question PDF or add a public PDF link.<br>3. Set A/B/C/D answer keys and marks.<br>4. Publish the exam code to students.<br>5. Review reports and publish results separately.</p><div class="notice warn">For large exams, use a public HTTPS PDF hosted on a reliable CDN. Firestore PDF upload is limited to 600 KB and is for small tests only. Up to 200 questions are supported in this version.</div></div></div><div class="section"><div class="between"><h3>Recent exams</h3><button id="refreshExams" class="btn secondary small">Refresh</button></div><div id="examList" class="list"><div class="item muted">Loading exams…</div></div></div></section>
+
+    <section id="builderView" class="hidden"><div class="between"><div><div class="eyebrow">PDF exam builder</div><h2 id="builderTitle" style="margin:3px 0 0">New exam</h2></div><button id="backDashboard" class="btn secondary small">All exams</button></div><div class="card section"><div class="between"><div><div class="muted">Unique Exam Code</div><div id="builderCode" style="font-size:25px;letter-spacing:1px;font-weight:900">—</div></div><button id="copyCode" class="btn secondary small">Copy code</button></div><div class="notice">Upload the original question paper PDF. Preview it, then for each question select <b>Select PDF Area</b> and drag around that question, including its printed options and diagram. Students will see each cropped question image with clickable A/B/C/D buttons immediately underneath it.</div><div class="crop-guide"><strong>How to prepare each question:</strong> 1) Generate the answer rows. 2) Tap Select PDF Area beside Question 1. 3) On the PDF preview, drag a rectangle around the full question and its printed options. 4) Repeat for every question. 5) Select correct answer(s), then save.</div><div class="field"><label for="paperFile">Question paper PDF (maximum 600 KB; CDN URL recommended for large classes)</label><input id="paperFile" type="file" accept="application/pdf,.pdf"><small>Use a compact PDF. The app stores this small file in Firestore, not Firebase Storage.</small></div><div class="field"><label for="paperUrl">OR public PDF URL (HTTPS)</label><input id="paperUrl" type="url" placeholder="https://.../question-paper.pdf"><small>Use a direct, publicly viewable PDF link. This is the alternative for larger PDFs. Remote PDF hosts must allow browser CORS access for in-page rendering.</small></div><div class="creator-paper-preview"><div class="between"><h3>Original PDF Preview</h3><button id="previewPaperBtn" type="button" class="btn secondary small">Preview PDF</button></div><div id="creatorPaperPreview"><div class="paper-loading">Select a PDF or enter its HTTPS URL, then tap Preview PDF. The uploaded page layout is preserved.</div></div></div><div class="field"><label for="keyQuestionCount">Total questions in PDF (100 default; up to 200)</label><input id="keyQuestionCount" type="number" min="1" max="200" value="100"></div><div class="row"><button id="generateKeysBtn" class="btn secondary">Generate Answer Key Fields</button><span id="questionCount" class="pill">0 questions saved</span></div><div id="keyRows" class="section"></div><div id="questionMsg" aria-live="polite"></div><div class="divider"></div><div class="between"><div><b>Save paper and answer key</b><div class="muted">Every question must have at least one correct option.</div></div><button id="saveKeysBtn" class="btn">Save PDF & Answer Key</button></div><div class="divider"></div><div class="between"><div><b>Publish this exam</b><div class="muted">Publish only after saving the PDF and all answer keys.</div></div><button id="publishBtn" class="btn success">Publish Exam</button></div><div id="publishMsg" aria-live="polite"></div></div></section>
+
+    <section id="reportsView" class="hidden"><div class="between"><div><div class="eyebrow">Creator workspace</div><h2 id="reportTitle" style="margin:3px 0 0">Exam report</h2></div><button id="backReports" class="btn secondary small">All exams</button></div><div class="card section"><div class="between"><div><div class="muted">Exam Code</div><strong id="reportCode">—</strong></div><button id="refreshReports" class="btn secondary small">Refresh report</button></div><div id="reportSummary" class="notice">Loading report…</div><div class="tablewrap section"><table><thead><tr><th>Rank</th><th>Student</th><th>Roll number</th><th>Mobile</th><th>Submitted</th><th>Score</th><th>Correct</th><th>Wrong</th><th>Unanswered</th><th>Focus flags</th></tr></thead><tbody id="reportRows"><tr><td colspan="10">Loading…</td></tr></tbody></table></div><div class="row section"><button id="publishResultsBtn" class="btn success">Publish Results to Students</button><span id="resultsPublishState" class="pill">Not published</span></div><div id="reportMsg" aria-live="polite"></div><div class="notice warn">Scores are calculated in the creator's browser in this Spark version. They are not server-side verified. Students cannot read answer keys or unpublished result documents.</div></div></section>
+
+    <section id="studentView" class="hidden"><div class="between"><div><div class="eyebrow">Student workspace</div><h2 id="studentWelcome" style="margin:3px 0 0">Student Portal</h2></div><button id="studentLogout" class="btn secondary small">Sign out</button></div><div class="grid section"><div class="card"><h3>Join an exam</h3><div class="field"><label for="joinCode">Exam Code</label><input id="joinCode" maxlength="20" placeholder="Example: VID0123456789" autocapitalize="characters" autocomplete="off"></div><button id="joinBtn" class="btn full">Enter Exam</button><div id="joinMsg" aria-live="polite"></div></div><div class="card"><h3>Your identity</h3><div id="studentIdentity" class="muted"></div><div class="notice">Your exam attempts and published scores are linked to this student account. Other students cannot view your history.</div></div></div><div class="section"><div class="between"><h3>My exam history</h3><button id="refreshHistory" class="btn secondary small">Refresh</button></div><div id="historyList" class="list"><div class="item muted">Loading history…</div></div></div></section>
+
+    <section id="examView" class="hidden"><div class="between"><div><div class="eyebrow">Student examination</div><h2 id="studentExamTitle" style="margin:3px 0 0">Exam</h2><div id="studentExamMeta" class="muted"></div></div><div class="timer" id="timer">--:--</div></div><div class="notice warn">Read the PDF and answer carefully. Tab/app focus changes are recorded as informational flags only. They do not auto-submit your exam. Phone notifications, calls, and browser interruptions may create false flags. The exam deadline is based on a Firestore server timestamp. Answers sync to Firestore as you work; if you return shortly after time expires, the app attempts final submission using the last saved answers.</div><div id="antiCheatMsg" class="notice warn" aria-live="polite">Focus monitoring is informational only. Leaving this tab/app for 5 seconds or more records a flag; it will not submit your exam. It may produce false positives and cannot prove cheating.</div><div id="paperContainer" class="section"></div><div id="studentQuestions" class="section"></div><div id="questionNavigation" class="question-navigation hidden"><button id="previousQuestionBtn" class="btn secondary" type="button">← Previous</button><div id="questionStepLabel" class="question-step-label">Question 1 of 1</div><button id="nextQuestionBtn" class="btn next-question-btn" type="button">Next Question →</button></div><div class="card"><div class="between"><span class="muted" id="answeredCount">0 answered</span><span class="muted" id="answerSaveStatus" aria-live="polite">Not saved yet</span><button id="submitExamBtn" class="btn success">Submit Exam</button></div><div id="submitMsg" aria-live="polite"></div></div></section>
+
+    <section id="resultView" class="hidden"><div class="card result"><div class="eyebrow">Exam submission</div><h2 id="resultTitle">Submitted successfully</h2><div id="resultScore" class="score">Pending</div><p id="resultMeta" class="muted"></p><div class="row" style="justify-content:center;margin-top:20px"><button id="resultHomeBtn" class="btn">My Student Portal</button></div><div class="notice">Your score and ranking will appear in My Exam History only after your teacher publishes the results.</div></div></section>
+  </main><footer class="footer">Vidhya AI · Online Exam Platform · Keep learning</footer>
+</div>
+<!-- PDF.js renders each uploaded PDF page to a real image canvas on mobile and desktop. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script type="module">
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
+  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+  import { getFirestore, doc, getDoc, setDoc, collection, getDocs, query, where, updateDoc, serverTimestamp, writeBatch } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+
+  const firebaseConfig = {
+    apiKey: 'AIzaSyCn-SHIVe5dA56-i3sB7edb3vMfceAsH64',
+    authDomain: 'vidhya-exam2.firebaseapp.com',
+    projectId: 'vidhya-exam2',
+    storageBucket: 'vidhya-exam2.firebasestorage.app',
+    messagingSenderId: '1046612122262',
+    appId: '1:1046612122262:web:4706dc7046d451265e80b7',
+    measurementId: 'G-FPD829V9C6'
+  };
+  const $ = id => document.getElementById(id);
+  const views = ['homeView','authView','studentAuthView','creatorView','builderView','reportsView','studentView','examView','resultView'];
+  const PDF_LIMIT = 600 * 1024;
+  const MAX_QUESTIONS = 200;
+  const FOCUS_GRACE_MS = 5000;
+  let app,auth,db,currentExamCode='',currentExam=null,currentQuestionCount=0,activeQuestionIndex=0,authMode='login',studentAuthMode='login',timerHandle=null,submitBusy=false,joinBusy=false,selectedExamCode='',currentDeadline=0,studentProfile=null,reportRowsCache=[],studentProfileRepair=false,studentProfileRepairPhone='',answerSaveTimer=null,answerSaveChain=Promise.resolve(),authFlowInProgress=false;
+  let focusLostAt=0,focusLossSource='visibility',focusViolationCount=0,activePaperBlobUrl='';
+  let questionCrops={},activeCropQuestion=0,cropDragState=null;
+  const esc = (s='') => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function show(id){views.forEach(v=>$(v).classList.toggle('hidden',v!==id));window.scrollTo({top:0,behavior:'smooth'});}
+  function msg(id,text,type='notice'){ $(id).innerHTML=text?`<div class="${type}">${esc(text)}</div>`:''; }
+  function busy(btn,yes,label='Please wait…'){if(yes){btn.dataset.old=btn.textContent;btn.disabled=true;btn.innerHTML=`<span class="loader"></span>${esc(label)}`;}else{btn.disabled=false;btn.textContent=btn.dataset.old||'Continue';}}
+  function withTimeout(promise,ms,label){let timer;return Promise.race([Promise.resolve(promise),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(label)),ms);})]).finally(()=>clearTimeout(timer));}
+  function normalizePhone(raw){let d=String(raw||'').replace(/\D/g,'');if(d.startsWith('0091'))d=d.slice(4);else if(d.startsWith('91')&&d.length===12)d=d.slice(2);else if(d.length===11&&d.startsWith('0'))d=d.slice(1);if(!/^[6-9]\d{9}$/.test(d))throw new Error('Enter a valid 10-digit Indian mobile number.');return '+91'+d;}
+  function creatorAlias(phone){return 'p'+phone.replace(/\D/g,'')+'@creators.vidhya.invalid';}
+  function studentAlias(phone){return 's'+phone.replace(/\D/g,'')+'@students.vidhya.invalid';}
+  // The alias format is the role marker used by the matching Firestore Rules.
+  function isCreatorAccount(user=auth?.currentUser){
+    return !!user && !user.isAnonymous && typeof user.email==='string'
+      && /^p91[6-9][0-9]{9}@creators\.vidhya\.invalid$/.test(user.email);
+  }
+  // Creator registration is open in this version. Firestore Rules enforce
+  // ownership so each Creator can manage only exams with their own ownerUid.
+  async function hasCreatorAccess(user=auth?.currentUser){
+    return isCreatorAccount(user);
+  }
+  function isStudentAccount(user=auth?.currentUser){
+    return !!user && !user.isAnonymous && typeof user.email==='string'
+      && /^s91[6-9][0-9]{9}@students\.vidhya\.invalid$/.test(user.email);
+  }
+  // Keep device backups private to the signed-in UID, not just the exam code.
+  function privateStorageKey(prefix, code='current'){
+    const uid=auth?.currentUser?.uid||'signed-out';
+    return `${prefix}_${uid}_${code}`;
+  }
+  function storageGet(key){try{return localStorage.getItem(key);}catch(e){console.warn('Local storage read unavailable:',e);return null;}}
+  function storageSet(key,value){try{localStorage.setItem(key,String(value));return true;}catch(e){console.warn('Local storage write unavailable:',e);return false;}}
+  function storageRemove(key){try{localStorage.removeItem(key);}catch(e){console.warn('Local storage cleanup unavailable:',e);}}
+  function errorText(e){const c=e?.code||'';if(c.includes('permission-denied'))return 'Firestore Security Rules denied this action. Check that you are signed into the correct Creator or Student account, that you own this exam or profile, and that the exam deadline has not passed. Creator approval is not required.';if(c.includes('unauthenticated'))return 'Please sign in and try again.';if(c.includes('not-found'))return 'Exam code or required document not found.';if(c.includes('email-already-in-use'))return 'This mobile number already has an account. Return to Login.';if(c.includes('invalid-credential')||c.includes('wrong-password')||c.includes('user-not-found'))return 'Mobile number or password is incorrect.';if(c.includes('weak-password'))return 'Password must contain at least 6 characters.';if(c.includes('failed-precondition'))return 'Firestore setup is incomplete. Check that Firestore Database is enabled.';if(c.includes('resource-exhausted'))return 'Firestore quota or document-size limit was reached. Try a smaller PDF or try again later.';return e?.message||'Something went wrong. Please try again.';}
+  function configReady(){return !!firebaseConfig.apiKey&&!!firebaseConfig.projectId;}
+  if(configReady()){try{app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);$('statusDot').classList.add('ok');$('statusText').textContent='Firebase connected';}catch(e){$('statusText').textContent='Firebase setup error';console.error(e);}}else{$('statusText').textContent='Firebase config required';}
+
+  // Creator authentication
+  $('creatorBtn').addEventListener('click',()=>{authMode='login';renderAuthMode();show('authView');});
+  $('authSwitch').addEventListener('click',()=>{authMode=authMode==='login'?'register':'login';renderAuthMode();});
+  function renderAuthMode(){$('authTitle').textContent=authMode==='login'?'Creator Login':'Create Creator Account';$('authSubmit').textContent=authMode==='login'?'Login':'Create account';$('authSwitchText').textContent=authMode==='login'?'New creator? Create your account first.':'Already registered? Return to login.';$('authSwitch').textContent=authMode==='login'?'CREATE NEW CREATOR ACCOUNT':'BACK TO CREATOR LOGIN';msg('authMsg','');}
+  $('authSubmit').addEventListener('click',async()=>{
+    if(!auth){msg('authMsg','Firebase configuration is missing.','notice error');return;}const btn=$('authSubmit');authFlowInProgress=true;busy(btn,true,authMode==='login'?'Logging in…':'Creating account…');
+    try{const phone=normalizePhone($('creatorPhone').value),password=$('creatorPassword').value;if(password.length<6)throw new Error('Password must contain at least 6 characters.');const email=creatorAlias(phone);if(authMode==='register')await withTimeout(createUserWithEmailAndPassword(auth,email,password),15000,'Authentication timeout. Check Authentication > Email/Password.');else await withTimeout(signInWithEmailAndPassword(auth,email,password),15000,'Authentication timeout. Check Authentication > Email/Password.');await loadCreatorDashboard();}
+    catch(e){msg('authMsg',errorText(e),'notice error');}finally{authFlowInProgress=false;busy(btn,false);}
+  });
+  $('creatorLogout').addEventListener('click',async()=>{await signOut(auth);show('homeView');});
+
+  // Student authentication and identity profile
+  $('studentBtn').addEventListener('click',()=>{studentAuthMode='login';renderStudentAuthMode();show('studentAuthView');});
+  $('studentAuthSwitch').addEventListener('click',()=>{studentAuthMode=studentAuthMode==='login'?'register':'login';renderStudentAuthMode();});
+  function renderStudentAuthMode(){studentProfileRepair=false;$('studentAuthSwitch').classList.remove('hidden');const reg=studentAuthMode==='register';$('studentAuthTitle').textContent=reg?'Create Student Account':'Student Login';$('studentRegisterFields').classList.toggle('hidden',!reg);$('studentAuthSubmit').textContent=reg?'Create account':'Login';$('studentAuthSwitchText').textContent=reg?'Already registered? Return to login.':'New student? Create your account first.';$('studentAuthSwitch').textContent=reg?'BACK TO STUDENT LOGIN':'CREATE STUDENT ACCOUNT';msg('studentAuthMsg','');}
+  function enableStudentProfileRepair(phone){
+    studentProfileRepair=true;
+    studentProfileRepairPhone=phone;
+    $('studentRegisterFields').classList.remove('hidden');
+    $('studentAuthTitle').textContent='Complete Student Profile';
+    $('studentAuthSubmit').textContent='Save Student Profile';
+    $('studentAuthSwitch').classList.add('hidden');
+    msg('studentAuthMsg','Your login account exists, but its student profile is missing. Enter your name and roll number, then save the profile.','notice warn');
+  }
+  $('studentAuthSubmit').addEventListener('click',async()=>{
+    if(!auth){msg('studentAuthMsg','Firebase configuration is missing.','notice error');return;}
+    const btn=$('studentAuthSubmit');
+    authFlowInProgress=true;
+    busy(btn,true,studentProfileRepair?'Saving profile…':(studentAuthMode==='register'?'Creating account…':'Logging in…'));
+    try{
+      if(studentProfileRepair){
+        if(!auth.currentUser)throw new Error('Your session expired. Please log in again.');
+        const name=$('studentName').value.trim(),rollNumber=$('studentRoll').value.trim();
+        if(name.length<2||name.length>80||rollNumber.length<1||rollNumber.length>30)throw new Error('Enter a valid full name and roll number.');
+        await setDoc(doc(db,'students',auth.currentUser.uid),{name,rollNumber,phone:studentProfileRepairPhone,createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+        studentProfile={name,rollNumber,phone:studentProfileRepairPhone};
+        studentProfileRepair=false;
+        await loadStudentDashboard();
+        return;
+      }
+      const phone=normalizePhone($('studentPhone').value),password=$('studentPassword').value;
+      if(password.length<6)throw new Error('Password must contain at least 6 characters.');
+      const email=studentAlias(phone);
+      if(studentAuthMode==='register'){
+        const name=$('studentName').value.trim(),rollNumber=$('studentRoll').value.trim();
+        if(name.length<2||name.length>80||rollNumber.length<1||rollNumber.length>30)throw new Error('Enter a valid full name and roll number.');
+        const credential=await withTimeout(createUserWithEmailAndPassword(auth,email,password),15000,'Authentication timed out. Check Authentication > Email/Password.');
+        studentProfileRepairPhone=phone;
+        try{
+          await setDoc(doc(db,'students',credential.user.uid),{name,rollNumber,phone,createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+          studentProfile={name,rollNumber,phone};
+        }catch(profileError){
+          enableStudentProfileRepair(phone);
+          throw new Error('The account was created, but the profile could not be saved. Check your connection and tap Save Student Profile.');
+        }
+      }else{
+        const credential=await withTimeout(signInWithEmailAndPassword(auth,email,password),15000,'Authentication timed out. Check Authentication > Email/Password.');
+        const profileSnap=await getDoc(doc(db,'students',credential.user.uid));
+        if(!profileSnap.exists()){
+          enableStudentProfileRepair(phone);
+          return;
+        }
+        studentProfile=profileSnap.data();
+        if(studentProfile.phone!==phone)throw new Error('The saved profile mobile number does not match this login.');
+      }
+      await loadStudentDashboard();
+    }catch(e){msg('studentAuthMsg',errorText(e),'notice error');}
+    finally{authFlowInProgress=false;busy(btn,false);if(studentProfileRepair){btn.textContent='Save Student Profile';}}
+  });
+  $('studentLogout').addEventListener('click',async()=>{await signOut(auth);studentProfile=null;show('homeView');});
+  async function loadStudentDashboard(){if(!isStudentAccount()||!studentProfile){show('studentAuthView');return;}$('studentWelcome').textContent='Welcome, '+studentProfile.name;$('studentIdentity').innerHTML=`<b>${esc(studentProfile.name)}</b><br>Roll number: ${esc(studentProfile.rollNumber)}<br>Mobile: ${esc(studentProfile.phone)}`;show('studentView');await loadStudentHistory();}
+  async function loadStudentHistory(){if(!auth?.currentUser)return;$('historyList').innerHTML='<div class="item muted">Loading your exam history…</div>';try{const snap=await getDocs(collection(db,'studentHistory',auth.currentUser.uid,'attempts'));const attempts=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.submittedAt?.seconds||0)-(a.submittedAt?.seconds||0));if(!attempts.length){$('historyList').innerHTML='<div class="item muted">No exam attempts yet.</div>';return;}const cards=[];for(const a of attempts){let result=null,published=false;try{const examSnap=await getDoc(doc(db,'exams',a.examCode));published=!!(examSnap.exists()&&examSnap.data().resultsPublished);if(published){const rs=await getDoc(doc(db,'exams',a.examCode,'results',auth.currentUser.uid));if(rs.exists())result=rs.data();}}catch(e){console.warn('Could not load one history result',e);}cards.push(`<div class="item"><div class="between"><b>${esc(a.examTitle||a.examCode)}</b><span class="pill">${published?'Results published':'Submitted · Results pending'}</span></div><div class="muted">Code: ${esc(a.examCode)} · Submitted: ${esc(a.submittedAt?.toDate?.()?.toLocaleString?.()||'—')}</div>${result?`<div class="history-score">Score: ${Number(result.score||0).toFixed(2)} / ${Number(result.totalMarks||0).toFixed(2)} · Rank: ${result.rank?esc(result.rank):'—'}</div><div class="muted">Correct: ${Number(result.correctCount||0)} · Wrong: ${Number(result.wrongCount||0)} · Unanswered: ${Number(result.unansweredCount||0)}</div>`:'<div class="muted">Your teacher has not published this exam result yet.</div>'}</div>`);} $('historyList').innerHTML=cards.join('');}catch(e){$('historyList').innerHTML=`<div class="notice error">${esc(errorText(e))}</div>`;}}
+  $('refreshHistory').addEventListener('click',loadStudentHistory);
+
+  // Exam creation and builder
+  function makeCode(){const a=new Uint8Array(12);crypto.getRandomValues(a);return 'VID'+Array.from(a,x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();}
+  $('createExamBtn').addEventListener('click',async()=>{const btn=$('createExamBtn');busy(btn,true,'Creating exam…');try{const title=$('examTitle').value.trim(),durationMinutes=Number($('examDuration').value);if(title.length<3)throw new Error('Enter an exam title (at least 3 characters).');if(!Number.isInteger(durationMinutes)||durationMinutes<1||durationMinutes>300)throw new Error('Duration must be 1–300 minutes.');let code,ref;for(let i=0;i<5;i++){code=makeCode();ref=doc(db,'exams',code);if(!(await getDoc(ref)).exists())break;if(i===4)throw new Error('Could not create a unique code. Try again.');}await setDoc(ref,{code,title,durationMinutes,status:'draft',examMode:'pdf',ownerUid:auth.currentUser.uid,questionCount:0,resultsPublished:false,createdAt:serverTimestamp()});currentExamCode=code;currentExam={code,title,durationMinutes,status:'draft',examMode:'pdf'};currentQuestionCount=0;openBuilder();}catch(e){msg('createMsg',errorText(e),'notice error');}finally{busy(btn,false);}});
+  function openBuilder(){releasePaperBlobUrl();questionCrops={};activeCropQuestion=0;cropDragState=null;$('builderTitle').textContent=currentExam.title;$('builderCode').textContent=currentExamCode;$('keyQuestionCount').value=Math.min(MAX_QUESTIONS,Math.max(1,currentQuestionCount||100));$('keyRows').innerHTML='';$('paperFile').value='';$('paperUrl').value='';$('creatorPaperPreview').innerHTML='<div class="paper-loading">Select a PDF or enter its HTTPS URL, then tap Preview PDF.</div>';msg('questionMsg','');$('questionCount').textContent=currentQuestionCount+' questions saved';loadSavedBuilderData().catch(e=>msg('questionMsg',errorText(e),'notice error'));show('builderView');}
+  async function loadSavedBuilderData(){const [pSnap,qSnap,kSnap]=await Promise.all([getDoc(doc(db,'exams',currentExamCode,'paper','document')),getDocs(collection(db,'exams',currentExamCode,'questions')),getDocs(collection(db,'exams',currentExamCode,'answerKeys'))]);if(pSnap.exists()){$('paperUrl').value=pSnap.data().url||'';$('paperUrl').placeholder=pSnap.data().fileName?'Existing uploaded file: '+pSnap.data().fileName:'https://.../question-paper.pdf';}if(qSnap.size){currentQuestionCount=qSnap.size;$('keyQuestionCount').value=qSnap.size;const keys={};kSnap.forEach(d=>keys[d.id]=d.data());const qs=qSnap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.questionNumber-b.questionNumber);qs.forEach(q=>{if(q.pdfCrop)questionCrops[q.questionNumber||0]=q.pdfCrop;});renderKeyRows(qs.map((q,i)=>({number:q.questionNumber||i+1,marks:q.marks,negativeMarks:q.negativeMarks,correctOptions:keys[q.id]?.correctOptions||(keys[q.id]?.correctIndex!==undefined?[Number(keys[q.id].correctIndex)]:[])})));$('questionCount').textContent=qSnap.size+' questions saved';}}
+  function renderKeyRows(rows){
+    $('keyRows').innerHTML=rows.map(q=>{
+      const crop=questionCrops[q.number];
+      return `<div class="keyrow" data-qnum="${q.number}">
+        <div><b>Question ${q.number}</b><div class="keycrop-status">${crop?`PDF page ${crop.pageNumber} area selected`:'Question image not selected'}</div></div>
+        <div class="checks">${['A','B','C','D'].map((letter,i)=>`<label><input type="checkbox" data-correct="${i}" ${q.correctOptions.includes(i)?'checked':''}>${letter}</label>`).join('')}</div>
+        <div class="field" style="margin:0"><label>Marks</label><input data-marks type="number" min="0.25" max="100" step="0.25" value="${Number(q.marks)||4}"></div>
+        <div class="field" style="margin:0"><label>Negative</label><input data-negative type="number" min="0" max="100" step="0.25" value="${Number(q.negativeMarks)||0}"></div>
+        <button type="button" class="btn secondary small crop-pick" data-crop-question="${q.number}">${crop?'Change PDF Area':'Select PDF Area'}</button>
+      </div>`;
+    }).join('');
+    $('keyRows').querySelectorAll('[data-crop-question]').forEach(button=>button.addEventListener('click',()=>{
+      const number=Number(button.dataset.cropQuestion);
+      if(!$('creatorPaperPreview').querySelector('.crop-overlay')){msg('questionMsg','First select the PDF and tap Preview PDF. Then select the question area.','notice warn');return;}
+      activeCropQuestion=number;
+      document.querySelectorAll('#creatorPaperPreview .crop-overlay').forEach(o=>o.classList.add('crop-active'));
+      $('creatorPaperPreview').scrollIntoView({behavior:'smooth',block:'start'});
+      msg('questionMsg',`Question ${number} selected. On the PDF preview, drag around the entire question INCLUDING its printed A/B/C/D options and any diagram.`, 'notice good');
+      refreshCropOverlayModes();
+    }));
+    refreshCropOverlayModes();
+  }
+  function refreshCropOverlayModes(){
+    document.querySelectorAll('#creatorPaperPreview .crop-overlay').forEach(overlay=>overlay.classList.toggle('crop-active',activeCropQuestion>0));
+  }
+  function drawSavedCropHighlights(){
+    document.querySelectorAll('#creatorPaperPreview .crop-overlay').forEach(overlay=>{
+      overlay.querySelectorAll('.crop-box').forEach(box=>box.remove());
+      const pageNumber=Number(overlay.dataset.pageNumber);
+      Object.entries(questionCrops).forEach(([number,crop])=>{
+        if(Number(crop.pageNumber)!==pageNumber)return;
+        const box=document.createElement('div');box.className='crop-box';
+        box.style.left=(crop.x*100)+'%';box.style.top=(crop.y*100)+'%';box.style.width=(crop.width*100)+'%';box.style.height=(crop.height*100)+'%';box.textContent='Q'+number;
+        overlay.appendChild(box);
+      });
+    });
+  }
+  function installCropSelection(overlay,pageNumber){
+    overlay.dataset.pageNumber=String(pageNumber);
+    overlay.addEventListener('pointerdown',event=>{
+      if(!activeCropQuestion)return;
+      event.preventDefault();
+      const rect=overlay.getBoundingClientRect();
+      const x=Math.max(0,Math.min(1,(event.clientX-rect.left)/rect.width));
+      const y=Math.max(0,Math.min(1,(event.clientY-rect.top)/rect.height));
+      const selection=document.createElement('div');selection.className='crop-selection';overlay.appendChild(selection);
+      cropDragState={overlay,pageNumber,questionNumber:activeCropQuestion,startX:x,startY:y,selection};
+      overlay.setPointerCapture?.(event.pointerId);
+      updateCropSelection(event);
+    });
+    overlay.addEventListener('pointermove',event=>{if(cropDragState?.overlay===overlay)updateCropSelection(event);});
+    const finish=event=>{
+      if(!cropDragState||cropDragState.overlay!==overlay)return;
+      updateCropSelection(event);
+      const drag=cropDragState,rect=overlay.getBoundingClientRect();
+      const left=parseFloat(drag.selection.style.left)/rect.width;
+      const top=parseFloat(drag.selection.style.top)/rect.height;
+      const width=parseFloat(drag.selection.style.width)/rect.width;
+      const height=parseFloat(drag.selection.style.height)/rect.height;
+      drag.selection.remove();cropDragState=null;
+      if(width<0.015||height<0.008){msg('questionMsg','The selected area is too small. Drag a larger rectangle around the full question and its options.','notice warn');return;}
+      questionCrops[drag.questionNumber]={pageNumber:drag.pageNumber,x:Math.max(0,left),y:Math.max(0,top),width:Math.min(width,1-left),height:Math.min(height,1-top)};
+      activeCropQuestion=0;refreshCropOverlayModes();drawSavedCropHighlights();
+      const rows=[...$('keyRows').querySelectorAll('.keyrow')].map(row=>({number:Number(row.dataset.qnum),marks:Number(row.querySelector('[data-marks]').value),negativeMarks:Number(row.querySelector('[data-negative]').value),correctOptions:[...row.querySelectorAll('[data-correct]:checked')].map(x=>Number(x.dataset.correct))}));
+      renderKeyRows(rows);
+      msg('questionMsg',`Question ${drag.questionNumber} image area selected. Now select its correct answer(s), then repeat for the next question.`, 'notice good');
+    };
+    overlay.addEventListener('pointerup',finish);
+    overlay.addEventListener('pointercancel',finish);
+  }
+  function updateCropSelection(event){
+    if(!cropDragState)return;
+    const drag=cropDragState,rect=drag.overlay.getBoundingClientRect();
+    const x=Math.max(0,Math.min(1,(event.clientX-rect.left)/rect.width));
+    const y=Math.max(0,Math.min(1,(event.clientY-rect.top)/rect.height));
+    const left=Math.min(x,drag.startX),top=Math.min(y,drag.startY),right=Math.max(x,drag.startX),bottom=Math.max(y,drag.startY);
+    drag.selection.style.left=(left*rect.width)+'px';drag.selection.style.top=(top*rect.height)+'px';
+    drag.selection.style.width=((right-left)*rect.width)+'px';drag.selection.style.height=((bottom-top)*rect.height)+'px';
+  }
+  $('generateKeysBtn').addEventListener('click',()=>{const count=Number($('keyQuestionCount').value);if(!Number.isInteger(count)||count<1||count>MAX_QUESTIONS){msg('questionMsg','Question count must be from 1 to 200.','notice error');return;}const old=[...$('keyRows').querySelectorAll('.keyrow')].map(row=>({number:Number(row.dataset.qnum),marks:Number(row.querySelector('[data-marks]').value),negativeMarks:Number(row.querySelector('[data-negative]').value),correctOptions:[...row.querySelectorAll('[data-correct]:checked')].map(x=>Number(x.dataset.correct))}));const rows=Array.from({length:count},(_,i)=>old.find(x=>x.number===i+1)||({number:i+1,marks:4,negativeMarks:1,correctOptions:[]}));Object.keys(questionCrops).forEach(k=>{if(Number(k)>count)delete questionCrops[k];});renderKeyRows(rows);msg('questionMsg',`Created ${count} answer-key rows. Select the PDF image area and correct answer for every question.`,'notice good');});
+  $('copyCode').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(currentExamCode);msg('questionMsg','Exam code copied.','notice good');}catch{msg('questionMsg','Copy is unavailable. Select the code manually.','notice');}});
+  function fileToDataUrl(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(new Error('Could not read the selected PDF.'));reader.readAsDataURL(file);});}
+  async function validatePdfFile(file){const head=new TextDecoder('ascii').decode(new Uint8Array(await file.slice(0,1024).arrayBuffer()));if(!head.includes('%PDF-'))throw new Error('The selected file does not contain a valid PDF header. Please choose the original PDF.');}
+  function resetQuestionCropsForNewPdf(){releasePaperBlobUrl();questionCrops={};activeCropQuestion=0;cropDragState=null;$('creatorPaperPreview').innerHTML='<div class="paper-loading">A new PDF was selected. Tap Preview PDF to load it, then select each question area again.</div>';if($('keyRows').querySelector('.keyrow')){const rows=[...$('keyRows').querySelectorAll('.keyrow')].map(row=>({number:Number(row.dataset.qnum),marks:Number(row.querySelector('[data-marks]').value),negativeMarks:Number(row.querySelector('[data-negative]').value),correctOptions:[...row.querySelectorAll('[data-correct]:checked')].map(x=>Number(x.dataset.correct))}));renderKeyRows(rows);}}
+  $('paperFile').addEventListener('change',resetQuestionCropsForNewPdf);
+  $('paperUrl').addEventListener('change',resetQuestionCropsForNewPdf);
+  $('previewPaperBtn').addEventListener('click',async()=>{const btn=$('previewPaperBtn');busy(btn,true,'Loading preview…');try{const file=$('paperFile').files?.[0]||null,url=$('paperUrl').value.trim();let paper;if(file){if(file.size>PDF_LIMIT)throw new Error('This PDF is larger than 600 KB. Use a public HTTPS PDF URL instead.');if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf'))throw new Error('Select a PDF file.');await validatePdfFile(file);paper={type:'dataUrl',dataUrl:await fileToDataUrl(new Blob([file],{type:'application/pdf'})),fileName:file.name};}else if(url){if(!/^https:\/\//i.test(url))throw new Error('PDF URL must begin with https://');paper={type:'url',url};}else{const snap=await getDoc(doc(db,'exams',currentExamCode,'paper','document'));if(!snap.exists())throw new Error('Select a PDF file or enter a PDF URL first.');paper=snap.data();}await renderQuestionPaper(paper,'creatorPaperPreview');}catch(e){msg('questionMsg',errorText(e),'notice error');}finally{busy(btn,false);}});
+  $('saveKeysBtn').addEventListener('click',async()=>{const btn=$('saveKeysBtn');busy(btn,true,'Saving PDF and answer key atomically…');try{
+      if(!isCreatorAccount())throw new Error('Please sign in with a Creator account.');
+      const examSnap=await getDoc(doc(db,'exams',currentExamCode));
+      if(!examSnap.exists()||examSnap.data().ownerUid!==auth.currentUser.uid)throw new Error('This exam does not belong to the signed-in Creator.');
+      if(examSnap.data().status!=='draft')throw new Error('Published exams cannot be edited.');
+      const rows=[...$('keyRows').querySelectorAll('.keyrow')];if(!rows.length)throw new Error('Generate answer-key rows first.');const count=rows.length;if(count<1||count>MAX_QUESTIONS)throw new Error('This version supports 1 to 200 questions per exam.');
+      const file=$('paperFile').files?.[0]||null,url=$('paperUrl').value.trim();let paperData=null,writePaper=false;
+      if(file){if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf'))throw new Error('Select a PDF file.');await validatePdfFile(file);if(file.size>PDF_LIMIT)throw new Error('PDF is larger than 600 KB. Host it as a public HTTPS PDF and paste its URL instead.');const pdfBlob=new Blob([file],{type:'application/pdf'});paperData={type:'dataUrl',dataUrl:await fileToDataUrl(pdfBlob),fileName:file.name,mimeType:'application/pdf',sizeBytes:file.size,updatedAt:serverTimestamp()};writePaper=true;}
+      else if(url){if(!/^https:\/\//i.test(url))throw new Error('PDF URL must begin with https://');paperData={type:'url',url,fileName:'Hosted PDF',mimeType:'application/pdf',updatedAt:serverTimestamp()};writePaper=true;}
+      else{const oldPaper=await getDoc(doc(db,'exams',currentExamCode,'paper','document'));if(!oldPaper.exists())throw new Error('Upload the question paper PDF or enter a public HTTPS PDF URL.');paperData=oldPaper.data();}
+      const normalized=rows.map((row,i)=>{const correctOptions=[...row.querySelectorAll('[data-correct]:checked')].map(x=>Number(x.dataset.correct)).sort((a,b)=>a-b);const marks=Number(row.querySelector('[data-marks]').value),negativeMarks=Number(row.querySelector('[data-negative]').value),pdfCrop=questionCrops[i+1];if(!pdfCrop)throw new Error(`Select the PDF image area for Question ${i+1}. Tap Select PDF Area and drag around the complete question and its printed options.`);if(!correctOptions.length)throw new Error(`Select at least one correct option for Question ${i+1}.`);if(!(marks>0)||marks>100||negativeMarks<0||negativeMarks>100||!Number.isFinite(marks)||!Number.isFinite(negativeMarks))throw new Error(`Marks and negative marks for Question ${i+1} must be within the allowed range (0–100; marks must be above 0).`);return {number:i+1,correctOptions,marks,negativeMarks,pdfCrop};});
+      const [oldQ,oldK]=await Promise.all([getDocs(collection(db,'exams',currentExamCode,'questions')),getDocs(collection(db,'exams',currentExamCode,'answerKeys'))]);
+      if(oldQ.size>MAX_QUESTIONS||oldK.size>MAX_QUESTIONS)throw new Error('Existing question data exceeds the supported limit. No data was changed; create a new draft exam or ask the project owner to inspect the records.');
+      const ids=new Set(normalized.map(x=>'q'+String(x.number).padStart(3,'0')));
+      const staleRefs=[...oldQ.docs,...oldK.docs].filter(d=>!ids.has(d.id)).map(d=>d.ref);
+      const totalWrites=(normalized.length*2)+staleRefs.length+(writePaper?1:0)+1;
+      if(totalWrites>450)throw new Error('This save would exceed the safe atomic batch size. No data was changed. Please create a fresh draft exam.');
+      // A single Firestore batch prevents partial replacement of the PDF/questions/keys.
+      const batch=writeBatch(db);
+      if(writePaper)batch.set(doc(db,'exams',currentExamCode,'paper','document'),paperData);
+      for(const ref of staleRefs)batch.delete(ref);
+      for(const q of normalized){const id='q'+String(q.number).padStart(3,'0');batch.set(doc(db,'exams',currentExamCode,'questions',id),{question:'Question '+q.number,questionNumber:q.number,options:['A','B','C','D'],marks:q.marks,negativeMarks:q.negativeMarks,pdfCrop:q.pdfCrop,createdAt:serverTimestamp()});batch.set(doc(db,'exams',currentExamCode,'answerKeys',id),{correctOptions:q.correctOptions,updatedAt:serverTimestamp()});}
+      batch.update(doc(db,'exams',currentExamCode),{questionCount:count,examMode:'pdf',answerKeySaved:true});
+      await batch.commit();
+      currentQuestionCount=count;$('questionCount').textContent=count+' questions saved';msg('questionMsg',writePaper?'PDF, questions, and all answer keys saved together successfully.':'Existing PDF kept unchanged; all questions and answer keys saved together successfully.','notice good');
+    }catch(e){msg('questionMsg',errorText(e),'notice error');}finally{busy(btn,false);}});
+  $('publishBtn').addEventListener('click',async()=>{
+    if(!confirm('Publish this exam? Students with the code can start.'))return;
+    const btn=$('publishBtn');busy(btn,true,'Checking and publishing…');
+    try{
+      const [qSnap,kSnap,pSnap,examSnap]=await Promise.all([
+        getDocs(collection(db,'exams',currentExamCode,'questions')),
+        getDocs(collection(db,'exams',currentExamCode,'answerKeys')),
+        getDoc(doc(db,'exams',currentExamCode,'paper','document')),
+        getDoc(doc(db,'exams',currentExamCode))
+      ]);
+      if(!examSnap.exists())throw new Error('Exam record is missing.');
+      const exam=examSnap.data(),count=Number(exam.questionCount||0);
+      if(!pSnap.exists()||!qSnap.size||!exam.answerKeySaved||count<1||count>MAX_QUESTIONS||qSnap.size!==count||kSnap.size!==count){
+        throw new Error('The PDF, question count, and answer-key count do not match. Save the complete paper and all keys again before publishing.');
+      }
+      const qIds=new Set(qSnap.docs.map(d=>d.id)),kIds=new Set(kSnap.docs.map(d=>d.id));
+      for(let n=1;n<=count;n++){
+        const id='q'+String(n).padStart(3,'0');
+        if(!qIds.has(id)||!kIds.has(id))throw new Error('A question or answer key is missing: '+id+'. Please save again.');
+        const questionDoc=qSnap.docs.find(d=>d.id===id)?.data();
+        if(!questionDoc?.pdfCrop)throw new Error(`Question ${n} has no selected PDF image area. Go back to the builder, select its image area and save again.`);
+      }
+      if(exam.status!=='draft')throw new Error('This exam is already published and cannot be edited.');
+      await updateDoc(doc(db,'exams',currentExamCode),{status:'published',resultsPublished:false,publishedAt:serverTimestamp()});
+      msg('publishMsg','Exam published successfully. Share this code: '+currentExamCode,'notice good');
+      await loadCreatorDashboard();
+    }catch(e){msg('publishMsg',errorText(e),'notice error');}
+    finally{busy(btn,false);}
+  });
+
+  // Creator dashboard and reports
+  $('backDashboard').addEventListener('click',loadCreatorDashboard);$('backReports').addEventListener('click',loadCreatorDashboard);$('refreshExams').addEventListener('click',loadCreatorDashboard);
+  async function loadCreatorDashboard(){
+    if(!isCreatorAccount()){
+      show('authView');
+      msg('authMsg','Please sign in with a Creator account.','notice warn');
+      return;
+    }
+    try{
+      show('creatorView');
+      $('examList').innerHTML='<div class="item muted">Loading your exams…</div>';
+      const q=query(collection(db,'exams'),where('ownerUid','==',auth.currentUser.uid));
+      const snap=await withTimeout(getDocs(q),12000,'Creator signed in, but Firestore did not respond. Check that the matching Firestore Rules are published.');
+      const exams=snap.docs.map(d=>d.data()).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+      renderExamList(exams);
+    }catch(e){
+      show('authView');
+      msg('authMsg',errorText(e),'notice error');
+    }
+  }
+  function renderExamList(exams){if(!exams.length){$('examList').innerHTML='<div class="item muted">No exams yet. Create your first exam above.</div>';return;}$('examList').innerHTML=exams.map(e=>`<div class="item"><div class="between"><div><b>${esc(e.title)}</b><div class="muted">Code: <strong>${esc(e.code)}</strong> · ${Number(e.durationMinutes)} minutes · ${Number(e.questionCount)||0} questions</div></div><span class="pill">${esc(e.status||'draft')}${e.resultsPublished?' · results published':''}</span></div><div class="row" style="margin-top:10px">${e.status==='draft'?`<button class="btn small" data-edit="${esc(e.code)}">Edit PDF & Key</button>`:''}<button class="btn secondary small" data-report="${esc(e.code)}">View report</button><button class="btn secondary small" data-copy="${esc(e.code)}">Copy code</button></div></div>`).join('');$('examList').querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',async()=>{const e=exams.find(x=>x.code===b.dataset.edit);currentExamCode=e.code;currentExam=e;const qs=await getDocs(collection(db,'exams',e.code,'questions'));currentQuestionCount=qs.size;openBuilder();}));$('examList').querySelectorAll('[data-report]').forEach(b=>b.addEventListener('click',()=>loadReports(b.dataset.report)));$('examList').querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);alert('Exam code copied: '+b.dataset.copy);}catch{alert('Exam code: '+b.dataset.copy);}}));}
+  function sameAnswer(a,b){const aa=Array.isArray(a)?a.map(Number).sort():[Number(a)],bb=Array.isArray(b)?b.map(Number).sort():[Number(b)];return aa.length===bb.length&&aa.every((v,i)=>v===bb[i]);}
+  async function loadReports(code){selectedExamCode=code;try{$('reportRows').innerHTML='<tr><td colspan="10">Calculating…</td></tr>';const er=await getDoc(doc(db,'exams',code));if(!er.exists())throw new Error('Exam not found.');const exam=er.data();$('reportTitle').textContent=exam.title;$('reportCode').textContent=code;const [subSnap,qSnap,keySnap]=await Promise.all([getDocs(collection(db,'exams',code,'submissions')),getDocs(collection(db,'exams',code,'questions')),getDocs(collection(db,'exams',code,'answerKeys'))]);const keys={};keySnap.forEach(d=>keys[d.id]=d.data());const questions=qSnap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.questionNumber||0)-(b.questionNumber||0));const rows=[];for(const sdoc of subSnap.docs){const s=sdoc.data();let score=0,correctCount=0,wrongCount=0,unansweredCount=0,totalMarks=0;for(const q of questions){totalMarks+=Number(q.marks)||0;const ans=s.answers?.[q.id],key=keys[q.id]?.correctOptions??(keys[q.id]?.correctIndex!==undefined?[keys[q.id].correctIndex]:[]);if(ans===undefined||ans===null||(Array.isArray(ans)&&!ans.length)){unansweredCount++;}else if(sameAnswer(ans,key)){score+=Number(q.marks)||0;correctCount++;}else{score-=Number(q.negativeMarks)||0;wrongCount++;}}score=Math.max(0,score);rows.push({uid:sdoc.id,studentName:s.studentName||'Legacy candidate',rollNumber:s.rollNumber||'—',phone:s.studentPhone||'—',submittedAt:s.submittedAt?.toDate?.()||null,score,totalMarks,correctCount,wrongCount,unansweredCount,focusViolationCount:Number(s.focusViolationCount||0),submissionReason:s.submissionReason||'manual'});}rows.sort((a,b)=>b.score-a.score);let lastScore=null,lastRank=0;rows.forEach((r,i)=>{if(lastScore===null||r.score!==lastScore)lastRank=i+1;r.rank=lastRank;lastScore=r.score;});reportRowsCache=rows;renderReportRows(rows);$('resultsPublishState').textContent=exam.resultsPublished?'Published':'Not published';$('publishResultsBtn').disabled=!!exam.resultsPublished;$('reportSummary').textContent=`${rows.length} student submission(s) · Top score: ${rows.length?rows[0].score.toFixed(2)+' / '+rows[0].totalMarks.toFixed(2):'—'} · ${exam.resultsPublished?'Results already published.':'Scores calculated for the teacher only. Students cannot see them yet.'}`;msg('reportMsg','');show('reportsView');}catch(e){msg('reportMsg',errorText(e),'notice error');show('reportsView');}}
+  function renderReportRows(rows){$('reportRows').innerHTML=rows.length?rows.map(x=>`<tr><td>${x.rank}</td><td><b>${esc(x.studentName)}</b></td><td>${esc(x.rollNumber)}</td><td>${esc(x.phone)}</td><td>${esc(x.submittedAt?x.submittedAt.toLocaleString():'—')}</td><td><b>${x.score.toFixed(2)} / ${x.totalMarks.toFixed(2)}</b></td><td>${x.correctCount}</td><td>${x.wrongCount}</td><td>${x.unansweredCount}</td><td>${x.focusViolationCount} · ${esc(x.submissionReason)}</td></tr>`).join(''):'<tr><td colspan="10" class="muted">No submitted attempts yet.</td></tr>';}
+  $('refreshReports').addEventListener('click',()=>loadReports(selectedExamCode));
+  $('publishResultsBtn').addEventListener('click',async()=>{if(!selectedExamCode||!reportRowsCache.length){msg('reportMsg','There are no submissions to publish.','notice error');return;}if(!confirm('Publish the calculated results to all students now?'))return;const btn=$('publishResultsBtn');busy(btn,true,'Publishing results…');try{const code=selectedExamCode;const examSnap=await getDoc(doc(db,'exams',code));if(!examSnap.exists())throw new Error('Exam not found.');const batchSize=10;for(let i=0;i<reportRowsCache.length;i+=batchSize){const batch=writeBatch(db);for(const r of reportRowsCache.slice(i,i+batchSize)){const result={uid:r.uid,score:r.score,totalMarks:r.totalMarks,correctCount:r.correctCount,wrongCount:r.wrongCount,unansweredCount:r.unansweredCount,rank:r.rank,processedAt:serverTimestamp()};batch.set(doc(db,'exams',code,'results',r.uid),result);}await batch.commit();}await updateDoc(doc(db,'exams',code),{resultsPublished:true,resultsPublishedAt:serverTimestamp()});$('resultsPublishState').textContent='Published';$('publishResultsBtn').disabled=true;msg('reportMsg','Results published. Students can now refresh My Exam History to see their scores.','notice good');}catch(e){msg('reportMsg',errorText(e),'notice error');}finally{busy(btn,false);}});
+
+  // Student exam flow
+  // Student exam flow. A create-once attempt document anchors the deadline to Firestore server time.
+  $('joinBtn').addEventListener('click',startStudentExam);
+  $('joinCode').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();startStudentExam();}});
+  async function startStudentExam(){
+    if(joinBusy)return;
+    if(!auth?.currentUser||!studentProfile){msg('joinMsg','Please sign in with your Student account first.','notice error');return;}
+    if(!isStudentAccount()){msg('joinMsg','Please sign in with a Student account.','notice error');return;}
+    const code=$('joinCode').value.trim().toUpperCase();
+    if(!/^VID[A-F0-9]{10}$/.test(code)){msg('joinMsg','Enter a valid Vidhya AI exam code.','notice error');return;}
+    joinBusy=true;
+    const btn=$('joinBtn');busy(btn,true,'Checking exam…');
+    try{
+      const er=await getDoc(doc(db,'exams',code));
+      if(!er.exists()||er.data().status!=='published')throw new Error('Published exam not found. Check the exam code.');
+      const exam=er.data(),uid=auth.currentUser.uid;
+      const sub=await getDoc(doc(db,'exams',code,'submissions',uid));
+      if(sub.exists()){
+        if(exam.resultsPublished){const result=await getDoc(doc(db,'exams',code,'results',uid));if(result.exists()){showResult(result.data(),exam.title);return;}}
+        $('resultTitle').textContent=exam.title;$('resultScore').textContent='Pending';
+        $('resultMeta').textContent='Your answers are already submitted. Your teacher has not published the result yet.';show('resultView');return;
+      }
+      const [qSnap,pSnap]=await Promise.all([
+        getDocs(collection(db,'exams',code,'questions')),
+        getDoc(doc(db,'exams',code,'paper','document'))
+      ]);
+      const questions=qSnap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.questionNumber||0)-(b.questionNumber||0));
+      if(!questions.length||questions.length!==Number(exam.questionCount))throw new Error('This exam has incomplete question data. Contact your teacher.');
+      const paper=pSnap.exists()?pSnap.data():null;
+      if(!paper)throw new Error('The question paper is unavailable. Contact your teacher.');
+
+      const attemptRef=doc(db,'exams',code,'attempts',uid);
+      let attemptSnap=await getDoc(attemptRef);
+      if(!attemptSnap.exists()){
+        try{
+          await setDoc(attemptRef,{uid,examCode:code,startedAt:serverTimestamp()});
+        }catch(createError){
+          // Another open tab/device may have created the one allowed attempt first.
+          const raced=await getDoc(attemptRef);
+          if(!raced.exists())throw createError;
+        }
+        attemptSnap=await getDoc(attemptRef);
+      }
+      if(!attemptSnap.exists())throw new Error('Could not confirm the server exam start time. Please retry.');
+      const startedAt=attemptSnap.data().startedAt;
+      if(!startedAt||typeof startedAt.toMillis!=='function')throw new Error('The server start time is invalid. Please contact your teacher.');
+
+      currentExamCode=code;
+      currentDeadline=startedAt.toMillis()+Number(exam.durationMinutes)*60000;
+      focusViolationCount=Math.min(10,Math.max(0,Math.floor(Number(storageGet(privateStorageKey('vidhyaFocusFlags',code))||0))));
+      focusLostAt=0;
+      currentExam={...exam,questions,paper};
+      storageSet(privateStorageKey('vidhyaActiveExamCode'),code);
+      storageRemove(privateStorageKey('vidhyaDeadline',code));
+      storageRemove('vidhyaDeadline_'+code); // clean up a legacy client-only timer key
+      let serverSavedAnswers={};
+      try{
+        const draftSnap=await getDoc(doc(db,'exams',code,'answerDrafts',uid));
+        if(draftSnap.exists()&&draftSnap.data().answers&&typeof draftSnap.data().answers==='object')serverSavedAnswers=draftSnap.data().answers;
+      }catch(draftError){console.warn('Could not load Firestore answer draft; using this browser backup if available.',draftError);}
+      msg('antiCheatMsg','Focus monitoring is informational only. Leaving this tab/app for 5+ seconds records a flag; it does not auto-submit. A server timestamp controls the submission deadline.','notice warn');
+      const questionRenderPromise=renderStudentExam({title:exam.title,durationMinutes:exam.durationMinutes,questions,paper,examMode:exam.examMode||'legacy'},serverSavedAnswers);
+      show('examView');
+      await questionRenderPromise;
+      startTimer();
+    }catch(e){clearInterval(timerHandle);show('studentView');msg('joinMsg',errorText(e),'notice error');}
+    finally{joinBusy=false;busy(btn,false);}
+  }
+  function releasePaperBlobUrl(){
+    if(activePaperBlobUrl){URL.revokeObjectURL(activePaperBlobUrl);activePaperBlobUrl='';}
+  }
+  function pdfDataUrlToBytes(dataUrl){
+    if(typeof dataUrl!=='string')throw new Error('The saved PDF data is missing.');
+    const comma=dataUrl.indexOf(',');
+    if(comma<0)throw new Error('The saved PDF data URL is invalid.');
+    const base64=dataUrl.slice(comma+1).replace(/\s/g,'');
+    const binary=atob(base64);
+    const bytes=new Uint8Array(binary.length);
+    for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+    return bytes;
+  }
+  async function renderQuestionPaper(paper,containerId='paperContainer'){
+    const container=$(containerId);
+    releasePaperBlobUrl();
+    container.innerHTML='<div class="paper-shell"><div class="paper-topbar"><strong>Original question paper</strong><span class="paper-page-status">Loading PDF pages…</span></div><div class="paper-pages paper-loading">Preparing the uploaded pages…</div></div>';
+    let openUrl='';
+    try{
+      let loadOptions;
+      if(paper?.dataUrl){
+        const bytes=pdfDataUrlToBytes(paper.dataUrl);
+        const blob=new Blob([bytes],{type:'application/pdf'});
+        activePaperBlobUrl=URL.createObjectURL(blob);
+        openUrl=activePaperBlobUrl;
+        loadOptions={data:bytes};
+      }else if(paper?.url){
+        if(!/^https:\/\//i.test(paper.url))throw new Error('The saved PDF link is not a secure HTTPS link.');
+        openUrl=paper.url;
+        loadOptions={url:paper.url,withCredentials:false};
+      }else{
+        throw new Error('The question paper PDF is unavailable. Ask the Creator to upload it again.');
+      }
+      if(!window.pdfjsLib)throw new Error('The PDF page renderer did not load. Check your internet connection and refresh the exam.');
+      pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      const loadingTask=pdfjsLib.getDocument(loadOptions);
+      const pdf=await loadingTask.promise;
+      const host=container.querySelector('.paper-pages');
+      const pageStatus=container.querySelector('.paper-page-status');
+      host.className='';
+      host.innerHTML='';
+      pageStatus.textContent=`${pdf.numPages} page(s) · original layout`;
+      const link=document.createElement('a');
+      link.href=openUrl;link.target='_blank';link.rel='noopener';link.textContent='Open original PDF';
+      pageStatus.append(' · ');
+      pageStatus.appendChild(link);
+      for(let pageNo=1;pageNo<=pdf.numPages;pageNo++){
+        const page=await pdf.getPage(pageNo);
+        const base=page.getViewport({scale:1});
+        const maxWidth=Math.max(280,(host.clientWidth||container.clientWidth||720)-8);
+        const scale=Math.min(1.8,maxWidth/base.width);
+        const viewport=page.getViewport({scale});
+        const outputScale=Math.min(window.devicePixelRatio||1,1.75);
+        const wrapper=document.createElement('section');
+        wrapper.className='paper-page';
+        const label=document.createElement('div');
+        label.className='paper-page-label';
+        label.textContent=`Page ${pageNo} of ${pdf.numPages}`;
+        const canvas=document.createElement('canvas');
+        canvas.className='paper-canvas';
+        canvas.width=Math.max(1,Math.floor(viewport.width*outputScale));
+        canvas.height=Math.max(1,Math.floor(viewport.height*outputScale));
+        canvas.style.width=`${Math.floor(viewport.width)}px`;
+        canvas.style.height=`${Math.floor(viewport.height)}px`;
+        const context=canvas.getContext('2d',{alpha:false});
+        if(!context)throw new Error(`Could not prepare image canvas for page ${pageNo}.`);
+        context.fillStyle='#fff';context.fillRect(0,0,canvas.width,canvas.height);
+        const canvasWrap=document.createElement('div');canvasWrap.className='paper-canvas-wrap';
+        canvasWrap.style.width=`${Math.floor(viewport.width)}px`;canvasWrap.style.maxWidth='100%';
+        canvasWrap.appendChild(canvas);
+        const overlay=document.createElement('div');overlay.className='crop-overlay';
+        if(containerId==='creatorPaperPreview')installCropSelection(overlay,pageNo);
+        canvasWrap.appendChild(overlay);
+        wrapper.append(label,canvasWrap);host.appendChild(wrapper);
+        await page.render({
+          canvasContext:context,
+          viewport,
+          transform:outputScale!==1?[outputScale,0,0,outputScale,0,0]:null
+        }).promise;
+      }
+      if(!pdf.numPages)throw new Error('This PDF contains no pages.');
+      if(containerId==='creatorPaperPreview'){drawSavedCropHighlights();refreshCropOverlayModes();}
+    }catch(error){
+      console.error('PDF page rendering failed:',error);
+      const message=error?.message||'Unknown PDF rendering error.';
+      container.innerHTML='<div class="paper-shell"><div class="paper-topbar"><strong>Original question paper</strong></div><div class="paper-error"></div></div>';
+      container.querySelector('.paper-error').textContent='The pages could not be displayed inside this browser: '+message;
+      if(openUrl){
+        const a=document.createElement('a');a.href=openUrl;a.target='_blank';a.rel='noopener';a.textContent='Open the original PDF in a new tab';
+        container.querySelector('.paper-error').append(document.createElement('br'),a);
+      }else if(paper?.url){
+        const a=document.createElement('a');a.href=paper.url;a.target='_blank';a.rel='noopener';a.textContent='Open the original PDF in a new tab';
+        container.querySelector('.paper-error').append(document.createElement('br'),a);
+      }
+    }
+  }
+  async function openPdfForQuestionCrops(paper){
+    let loadOptions;
+    if(paper?.dataUrl){
+      const bytes=pdfDataUrlToBytes(paper.dataUrl);
+      const blob=new Blob([bytes],{type:'application/pdf'});
+      activePaperBlobUrl=URL.createObjectURL(blob);
+      loadOptions={data:bytes};
+    }else if(paper?.url){
+      if(!/^https:\/\//i.test(paper.url))throw new Error('The saved PDF link is not a secure HTTPS link.');
+      loadOptions={url:paper.url,withCredentials:false};
+    }else throw new Error('The question paper PDF is unavailable.');
+    if(!window.pdfjsLib)throw new Error('PDF renderer did not load. Check your internet connection.');
+    pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    return await pdfjsLib.getDocument(loadOptions).promise;
+  }
+  async function renderQuestionCropImages(paper,questions){
+    const pdf=await openPdfForQuestionCrops(paper);
+    const pageCanvases=new Map(),cropFailures=[];
+    async function getPageCanvas(pageNumber){
+      if(pageCanvases.has(pageNumber))return pageCanvases.get(pageNumber);
+      if(!Number.isInteger(pageNumber)||pageNumber<1||pageNumber>pdf.numPages)throw new Error(`PDF page ${pageNumber} does not exist.`);
+      const page=await pdf.getPage(pageNumber),base=page.getViewport({scale:1});
+      const scale=Math.min(1.65,1500/base.width),viewport=page.getViewport({scale});
+      const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.floor(viewport.width));canvas.height=Math.max(1,Math.floor(viewport.height));
+      const context=canvas.getContext('2d',{alpha:false});if(!context)throw new Error('Could not create a PDF image canvas.');
+      context.fillStyle='#fff';context.fillRect(0,0,canvas.width,canvas.height);
+      await page.render({canvasContext:context,viewport}).promise;
+      pageCanvases.set(pageNumber,canvas);return canvas;
+    }
+    for(const q of questions){
+      const holder=$(`questionCrop_${q.id}`);if(!holder)continue;
+      const crop=q.pdfCrop;
+      if(!crop||!Number.isInteger(Number(crop.pageNumber))){holder.innerHTML='<div class="crop-missing">This older exam has no saved question image area. The Creator must prepare the question images in a new draft exam.</div>';continue;}
+      try{
+        holder.textContent='Loading question image…';
+        const source=await getPageCanvas(Number(crop.pageNumber));
+        const sx=Math.max(0,Math.floor(Number(crop.x)*source.width));
+        const sy=Math.max(0,Math.floor(Number(crop.y)*source.height));
+        const sw=Math.min(source.width-sx,Math.max(1,Math.ceil(Number(crop.width)*source.width)));
+        const sh=Math.min(source.height-sy,Math.max(1,Math.ceil(Number(crop.height)*source.height)));
+        if(sw<2||sh<2)throw new Error('Saved question crop is invalid.');
+        const out=document.createElement('canvas');out.className='question-crop-canvas';out.width=sw;out.height=sh;
+        const ctx=out.getContext('2d',{alpha:false});if(!ctx)throw new Error('Could not prepare the question image.');
+        ctx.drawImage(source,sx,sy,sw,sh,0,0,sw,sh);
+        holder.replaceChildren(out);
+      }catch(error){holder.innerHTML=`<div class="crop-missing">Could not display this question image: ${esc(error.message||'PDF rendering error')}</div>`;cropFailures.push(q.questionNumber||q.id);}
+    }
+    if(cropFailures.length)throw new Error('Could not prepare question image(s): '+cropFailures.join(', ')+'. The exam has not started; ask the Creator to reselect these PDF areas.');
+  }
+  async function renderStudentExam(r,serverSavedAnswers={}){
+    releasePaperBlobUrl();activeQuestionIndex=0;
+    $('studentExamTitle').textContent=r.title;
+    $('studentExamMeta').textContent=`${r.questions.length} questions · ${r.durationMinutes} minutes · ${studentProfile.name} (${studentProfile.rollNumber})`;
+    const pdfMode=r.examMode==='pdf'||!!r.paper;
+    const hasQuestionCrops=pdfMode&&r.questions.every(q=>q.pdfCrop&&Number.isInteger(Number(q.pdfCrop.pageNumber)));
+    if(pdfMode&&hasQuestionCrops){
+      $('paperContainer').innerHTML='';
+      $('studentQuestions').innerHTML='<div class="answer-instructions"><strong>Question and answer layout</strong><br>Each original question image is shown separately. Select A, B, C or D directly underneath that same question. The scanned question, printed options, formulas and diagrams remain unchanged.</div>'+r.questions.map((q,i)=>`<article class="qcard" data-qid="${esc(q.id)}"><div class="answer-qtitle">Question ${q.questionNumber||i+1}</div><div class="question-crop-holder" id="questionCrop_${esc(q.id)}">Loading original question image…</div><div class="muted">Select the correct option(s) below · ${Number(q.marks)} mark(s) · ${Number(q.negativeMarks)} negative</div><div class="answer-choices">${q.options.map((o,j)=>`<label class="answer-choice"><input type="checkbox" data-answer="${j}" aria-label="Option ${'ABCD'[j]} for question ${q.questionNumber||i+1}"><span>${'ABCD'[j]}</span></label>`).join('')}</div></article>`).join('');
+      await renderQuestionCropImages(r.paper,r.questions);
+    }else if(pdfMode){
+      // Compatibility for exams created before per-question crop selection was added.
+      $('paperContainer').innerHTML='<div class="answer-instructions"><strong>Older exam format</strong><br>This exam was published before individual question images were prepared. It is showing the original PDF first with answer selectors below. New draft exams use the question-by-question layout.</div><div class="paper-loading">Loading original PDF…</div>';
+      renderQuestionPaper(r.paper);
+      $('studentQuestions').innerHTML=r.questions.map((q,i)=>`<article class="qcard" data-qid="${esc(q.id)}"><div class="answer-qtitle">Select answer for PDF Question ${q.questionNumber||i+1}</div><div class="muted">Select the option letter printed in the PDF · ${Number(q.marks)} mark(s) · ${Number(q.negativeMarks)} negative</div><div class="answer-choices">${q.options.map((o,j)=>`<label class="answer-choice"><input type="checkbox" data-answer="${j}" aria-label="Option ${'ABCD'[j]} for question ${q.questionNumber||i+1}"><span>${'ABCD'[j]}</span></label>`).join('')}</div></article>`).join('');
+    }else{
+      $('paperContainer').innerHTML='';
+      $('studentQuestions').innerHTML=r.questions.map((q,i)=>`<article class="qcard" data-qid="${esc(q.id)}"><h4>${i+1}. ${esc(q.question||'Question')}</h4><div class="muted">Select one option · ${Number(q.marks)} mark(s) · ${Number(q.negativeMarks)} negative</div>${q.options.map((o,j)=>`<label class="option"><input type="radio" name="legacy-${esc(q.id)}" data-answer="${j}"><span><b>${'ABCD'[j]}.</b> ${esc(o)}</span></label>`).join('')}</article>`).join('');
+    }
+    $('studentQuestions').querySelectorAll('input').forEach(i=>i.addEventListener('change',()=>{i.closest('.answer-choice')?.classList.toggle('selected',i.checked);updateAnswered();}));
+    let saved={};
+    if(Date.now()<=currentDeadline+90000){
+      try{const parsed=JSON.parse(storageGet(privateStorageKey('vidhyaAnswers',currentExamCode))||'{}');if(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))saved=parsed;}
+      catch{storageRemove(privateStorageKey('vidhyaAnswers',currentExamCode));}
+    }
+    if(serverSavedAnswers&&typeof serverSavedAnswers==='object')saved={...saved,...serverSavedAnswers};
+    for(const [qid,vals] of Object.entries(saved)){
+      const card=$('studentQuestions').querySelector(`[data-qid="${CSS.escape(qid)}"]`);
+      if(card)for(const val of (Array.isArray(vals)?vals:[vals])){
+        const input=card.querySelector(`[data-answer="${Number(val)}"]`);if(input){input.checked=true;input.closest('.answer-choice')?.classList.add('selected');}
+      }
+    }
+    updateAnswered(false);
+    updateQuestionStep();
+    $('answerSaveStatus').textContent=Object.keys(serverSavedAnswers||{}).length?'Restored from Firestore':'Ready to save to Firestore';
+    msg('submitMsg','');
+  }
+  function updateQuestionStep(){
+    const cards=[...$('studentQuestions').querySelectorAll('.qcard')];
+    const nav=$('questionNavigation');
+    if(!cards.length){nav.classList.add('hidden');return;}
+    activeQuestionIndex=Math.max(0,Math.min(activeQuestionIndex,cards.length-1));
+    cards.forEach((card,index)=>card.classList.toggle('question-hidden',index!==activeQuestionIndex));
+    nav.classList.remove('hidden');
+    $('questionStepLabel').textContent=`Question ${activeQuestionIndex+1} of ${cards.length}`;
+    $('previousQuestionBtn').classList.toggle('hidden',activeQuestionIndex===0);
+    $('nextQuestionBtn').classList.toggle('hidden',activeQuestionIndex===cards.length-1);
+    $('submitExamBtn').classList.toggle('hidden',activeQuestionIndex!==cards.length-1);
+  }
+  $('nextQuestionBtn').addEventListener('click',()=>{const cards=$('studentQuestions').querySelectorAll('.qcard');if(activeQuestionIndex<cards.length-1){activeQuestionIndex++;updateQuestionStep();$('studentQuestions').scrollIntoView({behavior:'smooth',block:'start'});}});
+  $('previousQuestionBtn').addEventListener('click',()=>{if(activeQuestionIndex>0){activeQuestionIndex--;updateQuestionStep();$('studentQuestions').scrollIntoView({behavior:'smooth',block:'start'});}});
+  function readAnswers(){const answers={};$('studentQuestions').querySelectorAll('.qcard').forEach(card=>{const vals=[...card.querySelectorAll('input:checked')].map(x=>Number(x.dataset.answer)).sort();if(vals.length)answers[card.dataset.qid]=vals;});return answers;}
+  function updateAnswered(scheduleSave=true){const saved=readAnswers();if(currentExamCode)storageSet(privateStorageKey('vidhyaAnswers',currentExamCode),JSON.stringify(saved));const total=$('studentQuestions').querySelectorAll('.qcard').length,answered=Object.keys(saved).length;$('answeredCount').textContent=`${answered} of ${total} answered`;if(scheduleSave)scheduleAnswerSave(saved);}
+  function scheduleAnswerSave(answers){if(!currentExamCode||!auth?.currentUser||submitBusy)return;clearTimeout(answerSaveTimer);$('answerSaveStatus').textContent='Saving to Firestore…';answerSaveTimer=setTimeout(()=>{saveAnswersToFirestore(answers).catch(e=>{console.warn('Answer autosave failed:',e);$('answerSaveStatus').textContent='Not synced — browser backup kept';});},450);}
+  function saveAnswersToFirestore(answers){const uid=auth.currentUser.uid,ref=doc(db,'exams',currentExamCode,'answerDrafts',uid);answerSaveChain=answerSaveChain.catch(()=>{}).then(()=>setDoc(ref,{uid,answers,updatedAt:serverTimestamp()}));return answerSaveChain.then(()=>{$('answerSaveStatus').textContent='Saved to Firestore';});}
+  async function flushAnswerSave(answers){clearTimeout(answerSaveTimer);answerSaveTimer=null;try{await saveAnswersToFirestore(answers);return true;}catch(e){console.warn('Final answer-draft sync failed; final submission will still carry the current answers.',e);$('answerSaveStatus').textContent='Sync pending — submitting current answers';return false;}}
+  function startTimer(){clearInterval(timerHandle);const tick=()=>{const left=Math.max(0,currentDeadline-Date.now()),s=Math.ceil(left/1000),m=Math.floor(s/60),ss=s%60;$('timer').textContent=String(m).padStart(2,'0')+':'+String(ss).padStart(2,'0');if(left<=0){clearInterval(timerHandle);submitExam(true,'timer');}};tick();timerHandle=setInterval(tick,1000);}
+  function clearSubmittedLocalState(){
+    storageRemove('vidhyaActiveExamCode');
+    storageRemove('vidhyaDeadline_'+currentExamCode);
+    storageRemove(privateStorageKey('vidhyaActiveExamCode'));
+    storageRemove(privateStorageKey('vidhyaDeadline',currentExamCode));
+    storageRemove(privateStorageKey('vidhyaAnswers',currentExamCode));
+    storageRemove(privateStorageKey('vidhyaFocusFlags',currentExamCode));
+    storageRemove('vidhyaAnswers_'+currentExamCode);
+    storageRemove('vidhyaFocusFlags_'+currentExamCode);
+  }
+  function showSubmissionPending(){
+    $('resultTitle').textContent=currentExam?.title||'Exam submitted';
+    $('resultScore').textContent='Pending';
+    $('resultMeta').textContent='Your submission is saved. Your teacher must publish the results before your score appears.';
+    show('resultView');
+  }
+  $('submitExamBtn').addEventListener('click',()=>submitExam(false,'manual'));
+  async function submitExam(auto,reason='manual'){
+    if(submitBusy||!auth?.currentUser||!currentExamCode||!currentExam)return;
+    if(!auto&&!confirm('Submit your answers now? You cannot take this exam again using the same student account.'))return;
+    submitBusy=true;focusLostAt=0;clearInterval(timerHandle);
+    const btn=$('submitExamBtn');busy(btn,true,'Submitting…');
+    const uid=auth.currentUser.uid,submissionRef=doc(db,'exams',currentExamCode,'submissions',uid);
+    try{
+      clearTimeout(answerSaveTimer);answerSaveTimer=null;
+      const answers=readAnswers();
+      if(!auto && Object.keys(answers).length===0 && !confirm('No answers are selected. Submit all questions as unanswered?')){
+        if(currentDeadline>Date.now())startTimer();
+        return;
+      }
+      // The submission batch carries the latest answers itself. Do not block final submission
+      // on a separate draft write, which may be denied after the exam deadline.
+      const batch=writeBatch(db);
+      batch.set(submissionRef,{uid,answers,studentName:studentProfile.name,rollNumber:studentProfile.rollNumber,studentPhone:studentProfile.phone,autoSubmitted:!!auto,focusViolationCount:Number(focusViolationCount||0),submissionReason:reason==='timer'?'timer':'manual',submittedAt:serverTimestamp()});
+      batch.set(doc(db,'studentHistory',uid,'attempts',currentExamCode),{uid,examCode:currentExamCode,examTitle:currentExam.title,resultsPublished:false,submittedAt:serverTimestamp()});
+      await batch.commit();
+      clearSubmittedLocalState();showSubmissionPending();
+    }catch(e){
+      // A commit can reach Firestore even when the response is lost. Check before asking the student to retry.
+      let alreadySaved=false;
+      try{const confirmation=await getDoc(submissionRef);alreadySaved=confirmation.exists();}catch{}
+      if(alreadySaved){clearSubmittedLocalState();showSubmissionPending();}
+      else{
+        console.error('Vidhya AI submission failed:',e);
+        const code=e?.code||'unknown-error';
+        const detail=code==='permission-denied'
+          ? 'Firestore returned permission-denied. This can be caused by a Rules condition, account role, attempt record, or server deadline; the exact cause is not included in this Firebase error.'
+          : errorText(e);
+        msg('submitMsg',`${detail} [${code}] Your latest answers are still kept in this browser. Do not close this page. Share this error code with the Creator for diagnosis.`,'notice error');
+        if(currentDeadline>Date.now())startTimer();
+      }
+    }finally{submitBusy=false;busy(btn,false);}
+  }
+  // Best-effort focus telemetry only. Focus loss never submits an exam.
+  function examPageActive(){return !!currentExamCode&&!$('examView').classList.contains('hidden')&&!submitBusy;}
+  function beginFocusLoss(source){if(!examPageActive()||focusLostAt)return;focusLostAt=Date.now();focusLossSource=source;}
+  function finishFocusLoss(){
+    if(!focusLostAt||!examPageActive())return;
+    const awayMs=Date.now()-focusLostAt;focusLostAt=0;
+    if(awayMs>=FOCUS_GRACE_MS){
+      focusViolationCount=Math.min(10,focusViolationCount+1);
+      storageSet(privateStorageKey('vidhyaFocusFlags',currentExamCode),String(focusViolationCount));
+      msg('antiCheatMsg',`Focus interruption recorded (${Math.ceil(awayMs/1000)} seconds). This is informational only; your exam has not been submitted.`,'notice warn');
+    }else{
+      msg('antiCheatMsg','Brief focus interruption recorded. Continue your exam.','notice warn');
+    }
+  }
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')beginFocusLoss('page-hidden');else finishFocusLoss();});
+  window.addEventListener('blur',()=>beginFocusLoss('window-blur'));
+  window.addEventListener('focus',()=>{if(document.visibilityState==='visible')finishFocusLoss();});
+  window.addEventListener('pagehide',()=>beginFocusLoss('pagehide'));
+  window.addEventListener('pageshow',()=>{if(document.visibilityState==='visible')finishFocusLoss();});
+
+  function showResult(r,title){clearInterval(timerHandle);$('resultTitle').textContent=title||'Exam result';$('resultScore').textContent=`${Number(r.score).toFixed(2)} / ${Number(r.totalMarks).toFixed(2)}`;$('resultMeta').textContent=`Correct: ${r.correctCount} · Wrong: ${r.wrongCount} · Unanswered: ${r.unansweredCount} · Rank: ${r.rank||'—'}`;show('resultView');}
+  $('resultHomeBtn').addEventListener('click',loadStudentDashboard);
+  document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>{clearInterval(timerHandle);show('homeView');}));
+
+  if(auth){onAuthStateChanged(auth,async user=>{
+    if(authFlowInProgress)return;
+    if(!user){studentProfile=null;return;}
+    try{
+      if(isStudentAccount(user)){
+        const profile=await getDoc(doc(db,'students',user.uid));
+        if(profile.exists()){
+          studentProfile=profile.data();
+          await loadStudentDashboard();
+        }else{
+          studentProfile=null;
+          show('studentAuthView');
+          msg('studentAuthMsg','Your student profile is missing. Log in again to complete your profile.','notice warn');
+        }
+      }else if(isCreatorAccount(user)){
+        await loadCreatorDashboard();
+      }else{
+        studentProfile=null;
+        show('homeView');
+      }
+    }catch(e){console.warn('Could not restore signed-in session:',e);}
+  });}
+</script>
+</body>
+</html>
